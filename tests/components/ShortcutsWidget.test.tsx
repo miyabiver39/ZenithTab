@@ -158,7 +158,7 @@ describe('ShortcutsWidget', () => {
       const { unmount } = render(
         <WidgetHarness widgetId={WIDGET_ID} render={(w) => <ShortcutsWidget widgetId={w.id} config={w.config as any} />} />
       );
-      expect(screen.getByTestId('shortcuts-grid').style.gridTemplateColumns).toBe(`repeat(${expected}, minmax(0, 1fr))`);
+      expect(screen.getByTestId('shortcuts-grid').style.gridTemplateColumns).toMatch(new RegExp(`^repeat\\(${expected}, minmax\\(0(px)?, 1fr\\)\\)$`));
       unmount();
     }
   });
