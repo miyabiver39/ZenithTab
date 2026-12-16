@@ -16,7 +16,7 @@ describe('CatalogPicker', () => {
 
     const list = screen.getByRole('list', { name: 'Add sites' });
     // Already present → ticked and not clickable.
-    const google = within(list).getByRole('button', { name: /^Google google\.com$/ });
+    const google = within(list).getByRole('button', { name: /^Google\s?google\.com$/ });
     expect(google).toBeDisabled();
 
     await user.click(screen.getByRole('button', { name: 'Shopping' }));

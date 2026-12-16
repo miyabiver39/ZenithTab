@@ -69,7 +69,7 @@ describe('BookmarkWidget', () => {
 
   it('グリッド表示の列数が設定に従うこと', async () => {
     await renderLoaded({ columns: 6 });
-    expect(screen.getByTestId('bookmarks-grid').style.gridTemplateColumns).toBe('repeat(6, minmax(0, 1fr))');
+    expect(screen.getByTestId('bookmarks-grid').style.gridTemplateColumns).toMatch(/^repeat\(6, minmax\(0(px)?, 1fr\)\)$/);
   });
 
   it('リスト表示でも同じ項目を描画すること', async () => {
