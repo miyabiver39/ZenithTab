@@ -104,19 +104,19 @@ export const BackupTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm }
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h4 className="text-xs font-semibold text-white">{t.backup.title}</h4>
             <p className="text-xs text-slate-400 mt-1">{t.backup.desc}</p>
           </div>
-          <label className="flex items-center gap-2 text-[11px] text-slate-300 whitespace-nowrap cursor-pointer flex-shrink-0">
+          <label className="flex items-center gap-2 text-[11px] text-slate-300 whitespace-nowrap cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={backupSettings.autoSnapshot}
               onChange={(e) => updateBackupSettings({ autoSnapshot: e.target.checked })}
               aria-label={t.backup.autoEnable}
-              className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+              className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
             />
             <span>{t.backup.autoEnable}</span>
           </label>
@@ -153,7 +153,7 @@ export const BackupTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm }
                   key={snap.id}
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/40 border border-white/10"
                 >
-                  <span className="p-1.5 rounded-lg bg-white/5 text-slate-300 flex-shrink-0">
+                  <span className="p-1.5 rounded-lg bg-white/5 text-slate-300 shrink-0">
                     <History size={14} />
                   </span>
                   <div className="flex-1 min-w-0">
@@ -230,7 +230,7 @@ export const BackupTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm }
 
       <ShareSettings />
 
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-2">
         <h4 className="text-xs font-semibold text-white">{t.settings.exportTitle}</h4>
         <p className="text-xs text-slate-400">
           {t.settings.exportDesc}
@@ -241,7 +241,7 @@ export const BackupTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm }
         </Button>
       </div>
 
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-2">
         <h4 className="text-xs font-semibold text-white">{t.settings.importTitle}</h4>
         <p className="text-xs text-slate-400">
           {t.settings.importDesc}

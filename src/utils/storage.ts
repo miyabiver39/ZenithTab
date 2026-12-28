@@ -5,7 +5,7 @@ export const isChromeExtension = (): boolean => {
 export async function storageGet<T = any>(key: string, defaultValue?: T): Promise<T | undefined> {
   if (isChromeExtension()) {
     try {
-      const result = await chrome.storage.local.get(key);
+      const result = await chrome.storage.local.get<Record<string, any>>(key);
       return result[key] !== undefined ? result[key] : defaultValue;
     } catch (err) {
       console.warn(`chrome.storage.local.get('${key}') failed, falling back to localStorage`, err);

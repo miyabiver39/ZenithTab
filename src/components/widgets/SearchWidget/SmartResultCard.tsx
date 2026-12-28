@@ -66,7 +66,7 @@ export const SmartHelpCard: React.FC<SmartHelpCardProps> = ({ anchorRef, onPick,
       aria-label={t.widgets.search.smart.helpTitle}
       data-testid="smart-help"
       style={{ position: 'fixed', top: rect.top, left: rect.left, width: rect.width }}
-      className="z-[9998] px-3 py-2.5 rounded-2xl bg-slate-900/95 border border-white/15 shadow-2xl backdrop-blur-2xl animate-fade-in max-h-[60vh] overflow-y-auto custom-scrollbar"
+      className="z-9998 px-3 py-2.5 rounded-2xl bg-slate-900/95 border border-white/15 shadow-2xl backdrop-blur-2xl animate-fade-in max-h-[60vh] overflow-y-auto custom-scrollbar"
     >
       <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-white">
         <Sparkles size={13} className="text-sky-300" />
@@ -133,16 +133,16 @@ export const SmartResultCard: React.FC<SmartResultCardProps> = ({ result, anchor
       role="status"
       data-testid="smart-result"
       style={{ position: 'fixed', top: rect.top, left: rect.left, width: rect.width }}
-      className="z-[9998] flex items-center gap-3 px-3 py-2 rounded-2xl bg-slate-900/95 border border-white/15 shadow-2xl backdrop-blur-2xl animate-fade-in"
+      className="z-9998 flex items-center gap-3 px-3 py-2 rounded-2xl bg-slate-900/95 border border-white/15 shadow-2xl backdrop-blur-2xl animate-fade-in"
     >
-      <span className="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center flex-shrink-0">
+      <span className="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center shrink-0">
         <Icon size={16} />
       </span>
       <button type="button" onClick={() => void handleCopy()} title={smart.copy} className="flex-1 min-w-0 text-left group">
         <div className="text-lg font-bold text-white leading-tight truncate tabular-nums">{view.primary}</div>
         {view.secondary && <div className="text-[11px] text-slate-400 truncate">{view.secondary}</div>}
       </button>
-      <span className={cn('text-[10px] flex items-center gap-1 flex-shrink-0', copied ? 'text-emerald-400' : 'text-slate-500')}>
+      <span className={cn('text-[10px] flex items-center gap-1 shrink-0', copied ? 'text-emerald-400' : 'text-slate-500')}>
         {copied ? <Check size={12} /> : <Copy size={12} />}
         {copied ? smart.copied : smart.copy}
       </span>
@@ -151,7 +151,7 @@ export const SmartResultCard: React.FC<SmartResultCardProps> = ({ result, anchor
           type="button"
           onClick={onReroll}
           title={smart.reroll}
-          className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
+          className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0"
         >
           <RefreshCw size={13} />
         </button>

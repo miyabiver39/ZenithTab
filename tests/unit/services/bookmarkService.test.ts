@@ -30,7 +30,7 @@ describe('bookmarkService', () => {
     });
 
     it('ルートに子が無い場合はツリーをそのまま変換すること', async () => {
-      chromeMock.bookmarks.getTree.mockResolvedValue([{ id: '0', title: 'root', children: [] }]);
+      chromeMock.bookmarks.getTree.mockResolvedValue([{ id: '0', syncing: false, title: 'root', children: [] }]);
       const tree = await bookmarkService.getBookmarkTree();
       expect(tree).toHaveLength(1);
       expect(tree[0].isFolder).toBe(true);
@@ -38,7 +38,7 @@ describe('bookmarkService', () => {
 
     it('タイトルが空のノードにはプレースホルダ名を付けること', async () => {
       chromeMock.bookmarks.getTree.mockResolvedValue([
-        { id: '0', title: '', children: [{ id: '1', title: '', children: [{ id: '5', title: '', url: 'https://a.example' }] }] },
+        { id: '0', syncing: false, title: '', children: [{ id: '1', syncing: false, title: '', children: [{ id: '5', syncing: false, title: '', url: 'https://a.example' }] }] },
       ]);
       const tree = await bookmarkService.getBookmarkTree();
       expect(tree[0].title).toBe('Untitled Folder');

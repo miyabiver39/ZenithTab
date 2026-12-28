@@ -1,6 +1,114 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Scan only what the v3 `content` list covered, not the whole repository. */
+@import 'tailwindcss' source(none);
+@source '../newtab.html';
+@source './**/*.{js,ts,jsx,tsx}';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-zenith-50: #f0f9ff;
+  --color-zenith-100: #e0f2fe;
+  --color-zenith-200: #bae6fd;
+  --color-zenith-300: #7dd3fc;
+  --color-zenith-400: #38bdf8;
+  --color-zenith-500: #0ea5e9;
+  --color-zenith-600: #0284c7;
+  --color-zenith-700: #0369a1;
+  --color-zenith-800: #075985;
+  --color-zenith-900: #0c4a6e;
+  --color-zenith-950: #082f49;
+
+  --backdrop-blur-xs: 2px;
+
+  --animate-fade-in: fadeIn 0.25s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-pulse-subtle: pulseSubtle 3s infinite;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pulseSubtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Two more v3 defaults that v4 changed: the pointer over buttons and the
+     placeholder colour. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+@utility text-on-wallpaper {
+  color: rgb(var(--on-wallpaper));
+}
+
+@utility text-on-wallpaper-muted {
+  color: rgb(var(--on-wallpaper-muted));
+}
+
+@utility text-on-wallpaper-faint {
+  color: rgb(var(--on-wallpaper-faint));
+}
+
+@utility text-on-wallpaper-accent {
+  color: rgb(var(--on-wallpaper-accent));
+}
+
+@utility bg-glass {
+  /* slate-900 at an alpha that deepens on light wallpapers so the white
+     text inside the glass keeps its contrast. */
+  background-color: rgb(15 23 42 / var(--glass-alpha));
+}
 
 @layer base {
   :root {
@@ -31,26 +139,6 @@
   body {
     @apply bg-slate-950 text-slate-100 antialiased overflow-x-hidden m-0 p-0 select-none;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-}
-
-@layer utilities {
-  .text-on-wallpaper {
-    color: rgb(var(--on-wallpaper));
-  }
-  .text-on-wallpaper-muted {
-    color: rgb(var(--on-wallpaper-muted));
-  }
-  .text-on-wallpaper-faint {
-    color: rgb(var(--on-wallpaper-faint));
-  }
-  .text-on-wallpaper-accent {
-    color: rgb(var(--on-wallpaper-accent));
-  }
-  /* slate-900 at an alpha that deepens on light wallpapers so the white
-     text inside the glass keeps its contrast. */
-  .bg-glass {
-    background-color: rgb(15 23 42 / var(--glass-alpha));
   }
 }
 

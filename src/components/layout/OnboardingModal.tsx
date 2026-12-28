@@ -78,7 +78,7 @@ export const OnboardingModal: React.FC = () => {
     <Modal isOpen={isOpen} onClose={() => void skipSetup()} title={t.setup.title} maxWidth="xl">
       <div className="space-y-5">
         <div className="flex items-start gap-3">
-          <span className="p-2 rounded-xl bg-sky-500/15 border border-sky-400/20 text-sky-300 flex-shrink-0">
+          <span className="p-2 rounded-xl bg-sky-500/15 border border-sky-400/20 text-sky-300 shrink-0">
             <Sparkles size={16} />
           </span>
           <div className="flex-1 min-w-0">
@@ -113,11 +113,11 @@ export const OnboardingModal: React.FC = () => {
                   onClick={() => setLanguage(l.code)}
                   className={cn(
                     'px-3 py-2.5 rounded-xl border text-sm font-medium transition-all text-left flex items-center justify-between gap-2',
-                    language === l.code ? 'bg-sky-500/20 border-sky-400/60 text-white' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-200'
+                    language === l.code ? 'bg-sky-500/20 border-sky-400/60 text-white' : 'bg-white/4 hover:bg-white/8 border-white/10 text-slate-200'
                   )}
                 >
                   <span>{l.native}</span>
-                  {language === l.code && <Check size={14} className="text-sky-300 flex-shrink-0" />}
+                  {language === l.code && <Check size={14} className="text-sky-300 shrink-0" />}
                 </button>
               ))}
             </div>
@@ -135,7 +135,7 @@ export const OnboardingModal: React.FC = () => {
                     onClick={() => toggleInterest(topic)}
                     className={cn(
                       'px-3 py-2 rounded-xl border text-xs font-medium transition-all',
-                      on ? 'bg-sky-500/20 border-sky-400/60 text-white' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-200'
+                      on ? 'bg-sky-500/20 border-sky-400/60 text-white' : 'bg-white/4 hover:bg-white/8 border-white/10 text-slate-200'
                     )}
                   >
                     <span>{t.widgets.rss.topics[topic]}</span>
@@ -159,10 +159,10 @@ export const OnboardingModal: React.FC = () => {
                     onClick={() => setPurpose(id)}
                     className={cn(
                       'p-3 rounded-xl border text-left transition-all flex items-start gap-2.5',
-                      on ? 'bg-sky-500/20 border-sky-400/60' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10'
+                      on ? 'bg-sky-500/20 border-sky-400/60' : 'bg-white/4 hover:bg-white/8 border-white/10'
                     )}
                   >
-                    <span className={cn('p-1.5 rounded-lg border flex-shrink-0', on ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-white/5 border-white/10 text-slate-300')}>
+                    <span className={cn('p-1.5 rounded-lg border shrink-0', on ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-white/5 border-white/10 text-slate-300')}>
                       <Icon size={15} />
                     </span>
                     <span className="min-w-0">

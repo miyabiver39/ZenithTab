@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 import { DashboardWidget, ResponsiveLayouts, DashboardPageMeta, DashboardPageData, TrashEntry, GridBreakpoint } from '../../types/widget';
 import { AppearanceSettings, DockItem, KeyboardShortcutBinding } from '../../types/settings';
 import { storageService, createDefaultWidgets, createDefaultLayouts, hydratePageData } from '../../services/storageService';
@@ -49,7 +49,7 @@ export function cloneWidgetsWithNewIds(widgets: DashboardWidget[], layouts: Resp
   const stamp = Date.now();
   const idMap = new Map<string, string>();
   widgets.forEach((w, index) => idMap.set(w.id, `widget-${w.type}-${stamp}-${index}`));
-  const remap = (layout: Layout): Layout => ({ ...layout, i: idMap.get(layout.i) || layout.i });
+  const remap = (layout: LayoutItem): LayoutItem => ({ ...layout, i: idMap.get(layout.i) || layout.i });
 
   const clonedWidgets: DashboardWidget[] = widgets.map((w) => ({
     ...w,
@@ -124,7 +124,7 @@ export function createStoreHelpers(set: Set, get: Get) {
     widget: DashboardWidget;
     index: number;
     pageId: string;
-    layouts: Partial<Record<BreakpointKey, Layout>>;
+    layouts: Partial<Record<BreakpointKey, LayoutItem>>;
   }
 
   const removeWidgetFromPage = (pageId: string, id: string): RemovedWidget | null => {
@@ -185,7 +185,7 @@ export function createStoreHelpers(set: Set, get: Get) {
   const withLayoutEntries = (
     layouts: ResponsiveLayouts,
     widget: DashboardWidget,
-    saved: Partial<Record<BreakpointKey, Layout>>
+    saved: Partial<Record<BreakpointKey, LayoutItem>>
   ): ResponsiveLayouts => {
     const next = { ...layouts } as ResponsiveLayouts;
     for (const bp of BREAKPOINTS) {

@@ -204,7 +204,7 @@ export const ShortcutsWidget: React.FC<ShortcutsWidgetProps> = ({ widgetId, conf
             {/* Inline Add Button */}
             <button
               onClick={handleOpenAdd}
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.08] border border-dashed border-white/10 hover:border-sky-400/40 text-slate-400 hover:text-sky-300 transition-all group aspect-square"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-white/2 hover:bg-white/8 border border-dashed border-white/10 hover:border-sky-400/40 text-slate-400 hover:text-sky-300 transition-all group aspect-square"
               title={t.widgets.shortcuts.addShortcut}
             >
               <Plus size={20} className="mb-1 group-hover:scale-110 transition-transform" />
@@ -305,10 +305,10 @@ const ShortcutCard: React.FC<{
       href={item.url}
       target={openInNewTab ? '_blank' : '_self'}
       rel="noopener noreferrer"
-      className="relative flex flex-col items-center justify-center p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/5 hover:border-white/20 shadow-sm hover:shadow-xl transition-all duration-200 group text-center aspect-square"
+      className="relative flex flex-col items-center justify-center p-3 rounded-2xl bg-white/4 hover:bg-white/9 border border-white/5 hover:border-white/20 shadow-xs hover:shadow-xl transition-all duration-200 group text-center aspect-square"
     >
       {/* Icon */}
-      <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform shadow-inner overflow-hidden">
+      <div className="w-10 h-10 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform shadow-inner overflow-hidden">
         {faviconUrl && !imgError ? (
           <img
             src={faviconUrl}
@@ -328,7 +328,7 @@ const ShortcutCard: React.FC<{
 
       {/* Edit mode action buttons */}
       {isEditMode ? (
-        <div className="absolute top-1 right-1 flex items-center gap-0.5 bg-slate-900/90 rounded-lg p-0.5 border border-white/10 shadow z-10">
+        <div className="absolute top-1 right-1 flex items-center gap-0.5 bg-slate-900/90 rounded-lg p-0.5 border border-white/10 shadow-sm z-10">
           <button
             onClick={onEdit}
             className="p-1 text-slate-400 hover:text-sky-300 transition-colors"

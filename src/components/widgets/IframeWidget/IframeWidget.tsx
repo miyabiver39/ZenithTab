@@ -30,7 +30,7 @@ export const IframeWidget: React.FC<IframeWidgetProps> = ({ config }) => {
         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-slate-900/60">
           <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-3">
             {faviconUrl ? (
-              <img src={faviconUrl} alt="" className="w-6 h-6 rounded" />
+              <img src={faviconUrl} alt="" className="w-6 h-6 rounded-sm" />
             ) : (
               <Globe size={24} className="text-sky-400" />
             )}

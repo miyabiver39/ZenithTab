@@ -69,7 +69,7 @@ export const TodoWidget: React.FC<TodoWidgetProps> = ({ widgetId, config }) => {
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder={t.widgets.todo.placeholder}
-          className="flex-1 px-3 py-1.5 bg-slate-800/40 border border-white/10 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+          className="flex-1 px-3 py-1.5 bg-slate-800/40 border border-white/10 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-sky-400"
         />
         <button
           type="submit"
@@ -117,16 +117,16 @@ export const TodoWidget: React.FC<TodoWidgetProps> = ({ widgetId, config }) => {
           filteredItems.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] group transition-colors"
+              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/3 hover:bg-white/6 group transition-colors"
             >
               <div
                 onClick={() => handleToggle(item.id)}
                 className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"
               >
                 {item.completed ? (
-                  <CheckCircle2 size={15} className="text-emerald-400 flex-shrink-0" />
+                  <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
                 ) : (
-                  <Circle size={15} className="text-slate-400 flex-shrink-0" />
+                  <Circle size={15} className="text-slate-400 shrink-0" />
                 )}
                 <span
                   className={`text-xs truncate ${

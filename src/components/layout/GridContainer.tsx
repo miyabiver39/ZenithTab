@@ -1,16 +1,15 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { Responsive, WidthProvider, Layout } from 'react-grid-layout';
+import { Responsive, useContainerWidth } from 'react-grid-layout';
+import type { Layout, ResponsiveLayouts as GridLayouts } from 'react-grid-layout';
 import { useDashboardStore } from '../../store/useDashboardStore';
 import { WidgetWrapper } from '../widgets/WidgetWrapper';
 import { WidgetErrorBoundary } from '../widgets/WidgetErrorBoundary';
 import { getWidgetDefinition } from '../widgets/registry';
 import { applyRegistryMinimums } from '../../utils/layout';
 import { EmptyPage } from './EmptyPage';
-import { DashboardWidget } from '../../types/widget';
+import { DashboardWidget, ResponsiveLayouts } from '../../types/widget';
 import { cn } from '../../utils/cn';
 import { useLayoutUndo } from '../../hooks/useLayoutUndo';
-
-const ResponsiveGridLayout = WidthProvider(Responsive);
 
 export const GridContainer: React.FC = () => {
   const widgets = useDashboardStore((s) => s.widgets);
@@ -24,11 +23,16 @@ export const GridContainer: React.FC = () => {
   // ones, and a stored `minW` would otherwise keep those widgets stuck.
   const constrainedLayouts = useMemo(() => applyRegistryMinimums(layouts, widgets), [layouts, widgets]);
 
-  const handleLayoutChange = (currentLayout: Layout[], allLayouts: any) => {
+  const handleLayoutChange = (currentLayout: Layout, allLayouts: GridLayouts) => {
     if (isEditMode) {
-      updateLayouts(currentLayout, allLayouts);
+      // The grid hands out read-only arrays; the store owns mutable ones.
+      updateLayouts([...currentLayout], allLayouts as ResponsiveLayouts);
     }
   };
+
+  // The grid needs its pixel width. Waiting for the first measurement keeps
+  // it from picking a breakpoint from the library's 1280px placeholder.
+  const { width, containerRef, mounted } = useContainerWidth({ measureBeforeMount: true });
 
   // One undo entry per drag/resize gesture (see the hook for why not per
   // onLayoutChange).
@@ -71,42 +75,46 @@ export const GridContainer: React.FC = () => {
       )}
     >
       {widgets.length === 0 && <EmptyPage />}
-      <ResponsiveGridLayout
-        className={cn('layout', isEditMode && 'is-editing', suppressTransition && 'no-breakpoint-transition')}
-        layouts={constrainedLayouts}
-        breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
-        cols={{ lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
-        rowHeight={90}
-        isDraggable={isEditMode}
-        isResizable={isEditMode}
-        draggableHandle=".grid-drag-handle"
-        onLayoutChange={handleLayoutChange}
-        onBreakpointChange={handleBreakpointChange}
-        onDragStart={layoutUndo.onDragStart}
-        onDragStop={layoutUndo.onDragStop}
-        onResizeStart={layoutUndo.onResizeStart}
-        onResizeStop={layoutUndo.onResizeStop}
-        margin={[16, 16]}
-        containerPadding={[0, 10]}
-      >
-        {widgets.map((widget) => (
-          // No `data-grid` here on purpose: react-grid-layout treats a
-          // child's `data-grid` as authoritative and lets it override the
-          // per-breakpoint `layouts` prop above, which was collapsing every
-          // breakpoint back down to the `lg` coordinates and breaking the
-          // grid on resize. `layouts` (kept in sync for every breakpoint by
-          // the store) is the single source of truth instead.
-          <div key={widget.id}>
-            <WidgetWrapper widget={widget}>
-              {/* A crash in one widget's body must not take the rest of the
-                  dashboard down — see WidgetErrorBoundary. */}
-              <WidgetErrorBoundary widget={widget}>
-                {renderWidgetContent(widget)}
-              </WidgetErrorBoundary>
-            </WidgetWrapper>
-          </div>
-        ))}
-      </ResponsiveGridLayout>
+      <div ref={containerRef}>
+        {mounted && (
+          <Responsive
+            width={width}
+            className={cn('layout', isEditMode && 'is-editing', suppressTransition && 'no-breakpoint-transition')}
+            layouts={constrainedLayouts}
+            breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
+            cols={{ lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
+            rowHeight={90}
+            dragConfig={{ enabled: isEditMode, handle: '.grid-drag-handle' }}
+            resizeConfig={{ enabled: isEditMode }}
+            onLayoutChange={handleLayoutChange}
+            onBreakpointChange={handleBreakpointChange}
+            onDragStart={layoutUndo.onDragStart}
+            onDragStop={layoutUndo.onDragStop}
+            onResizeStart={layoutUndo.onResizeStart}
+            onResizeStop={layoutUndo.onResizeStop}
+            margin={[16, 16]}
+            containerPadding={[0, 10]}
+          >
+            {widgets.map((widget) => (
+              // No `data-grid` here on purpose: react-grid-layout treats a
+              // child's `data-grid` as authoritative and lets it override the
+              // per-breakpoint `layouts` prop above, which was collapsing every
+              // breakpoint back down to the `lg` coordinates and breaking the
+              // grid on resize. `layouts` (kept in sync for every breakpoint by
+              // the store) is the single source of truth instead.
+              <div key={widget.id}>
+                <WidgetWrapper widget={widget}>
+                  {/* A crash in one widget's body must not take the rest of the
+                      dashboard down — see WidgetErrorBoundary. */}
+                  <WidgetErrorBoundary widget={widget}>
+                    {renderWidgetContent(widget)}
+                  </WidgetErrorBoundary>
+                </WidgetWrapper>
+              </div>
+            ))}
+          </Responsive>
+        )}
+      </div>
     </div>
   );
 };

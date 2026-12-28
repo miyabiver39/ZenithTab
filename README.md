@@ -141,7 +141,8 @@ src/
 ├── services/                      # storage, migrations, rss, weather, calendar, wallpaper, trash, snapshots
 ├── store/                         # Zustand store + undo stack
 ├── utils/                         # parsers (RSS, iCal), smart input, countdown/habit maths, …
-└── newtab.tsx                     # App root
+├── App.tsx                        # App root
+└── newtab.tsx                     # Entry point (createRoot only)
 tests/                             # unit / components / e2e
 public/_locales/                   # Store listing name & description
 ```

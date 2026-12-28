@@ -103,7 +103,7 @@ export const QuickNotesWidget: React.FC<QuickNotesWidgetProps> = ({ widgetId, co
   return (
     <div className="w-full h-full flex flex-col min-h-0">
       {/* Page tabs */}
-      <div className="flex items-center gap-1 px-1 pt-1 overflow-x-auto custom-scrollbar flex-shrink-0">
+      <div className="flex items-center gap-1 px-1 pt-1 overflow-x-auto custom-scrollbar shrink-0">
         {pages.map((page) => (
           <div
             key={page.id}
@@ -113,7 +113,7 @@ export const QuickNotesWidget: React.FC<QuickNotesWidgetProps> = ({ widgetId, co
               setRenameValue(page.title);
             }}
             className={cn(
-              'group flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap cursor-pointer transition-colors flex-shrink-0',
+              'group flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap cursor-pointer transition-colors shrink-0',
               activeId === page.id
                 ? 'bg-sky-500/20 text-sky-200 border border-sky-400/30'
                 : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border border-transparent'
@@ -130,10 +130,10 @@ export const QuickNotesWidget: React.FC<QuickNotesWidgetProps> = ({ widgetId, co
                   if (e.key === 'Escape') setRenamingId(null);
                 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-16 bg-transparent border-b border-sky-400/50 text-white focus:outline-none"
+                className="w-16 bg-transparent border-b border-sky-400/50 text-white focus:outline-hidden"
               />
             ) : (
-              <span className="max-w-[6rem] truncate">{page.title}</span>
+              <span className="max-w-24 truncate">{page.title}</span>
             )}
             {pages.length > 1 && renamingId !== page.id && (
               <button
@@ -155,7 +155,7 @@ export const QuickNotesWidget: React.FC<QuickNotesWidgetProps> = ({ widgetId, co
             type="button"
             onClick={handleAddPage}
             title={t.widgets.notes.newPage}
-            className="flex-shrink-0 p-1 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition-colors"
+            className="shrink-0 p-1 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition-colors"
           >
             <Plus size={12} />
           </button>
@@ -168,7 +168,7 @@ export const QuickNotesWidget: React.FC<QuickNotesWidgetProps> = ({ widgetId, co
         onChange={handleChange}
         placeholder={t.widgets.notes.placeholder}
         className={cn(
-          'w-full h-full p-2 bg-transparent resize-none focus:outline-none text-slate-100 placeholder-slate-500 custom-scrollbar',
+          'w-full h-full p-2 bg-transparent resize-none focus:outline-hidden text-slate-100 placeholder-slate-500 custom-scrollbar',
           fontSizes,
           fontFamilies
         )}

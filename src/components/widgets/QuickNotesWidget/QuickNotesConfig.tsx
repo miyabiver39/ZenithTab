@@ -16,7 +16,7 @@ export const QuickNotesConfig: React.FC<ConfigFormProps> = ({ config, setConfig 
               onClick={() => setConfig({ ...config, fontSize: sz })}
               className={`py-2 px-3 rounded-lg text-xs font-medium border capitalize transition-all ${
                 config.fontSize === sz
-                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow'
+                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
                   : 'bg-slate-800/50 border-white/10 text-slate-300 hover:bg-slate-800'
               }`}
             >
@@ -36,7 +36,7 @@ export const QuickNotesConfig: React.FC<ConfigFormProps> = ({ config, setConfig 
               onClick={() => setConfig({ ...config, fontFamily: fam })}
               className={`py-2 px-3 rounded-lg text-xs font-medium border capitalize transition-all ${
                 config.fontFamily === fam
-                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow'
+                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
                   : 'bg-slate-800/50 border-white/10 text-slate-300 hover:bg-slate-800'
               }`}
             >

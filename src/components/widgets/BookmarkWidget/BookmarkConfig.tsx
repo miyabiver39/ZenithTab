@@ -16,7 +16,7 @@ export const BookmarkConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
               onClick={() => setConfig({ ...config, viewMode: mode })}
               className={`py-2 px-3 rounded-lg text-xs font-medium border capitalize transition-all ${
                 config.viewMode === mode
-                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow'
+                  ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
                   : 'bg-slate-800/50 border-white/10 text-slate-300 hover:bg-slate-800'
               }`}
             >
@@ -33,7 +33,7 @@ export const BookmarkConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
           aria-label={t.widgets.bookmarks.showFavicons}
           checked={!!config.showFavicons}
           onChange={(e) => setConfig({ ...config, showFavicons: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
     </div>

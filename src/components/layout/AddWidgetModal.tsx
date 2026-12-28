@@ -34,7 +34,7 @@ export const AddWidgetModal: React.FC = () => {
             <div
               key={widget.type}
               data-testid={`widget-card-${widget.type}`}
-              className="p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all flex flex-col justify-between group select-none"
+              className="p-3.5 rounded-xl bg-white/4 hover:bg-white/8 border border-white/10 transition-all flex flex-col justify-between group select-none"
             >
               <div className="flex items-start gap-2.5 mb-3">
                 <div className={`p-2 rounded-xl border ${widget.color}`}>
@@ -52,7 +52,7 @@ export const AddWidgetModal: React.FC = () => {
 
               <button
                 onClick={() => handleAdd(widget)}
-                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-200 hover:text-white border border-sky-400/30 text-xs font-medium transition-all shadow-sm group-hover:shadow-sky-500/20"
+                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-200 hover:text-white border border-sky-400/30 text-xs font-medium transition-all shadow-xs group-hover:shadow-sky-500/20"
               >
                 <Plus size={13} />
                 <span>{t.common.addWidget}</span>

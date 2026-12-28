@@ -46,7 +46,7 @@ export const RssFeedConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) 
           aria-label={t.widgets.rss.googleNewsFeed}
           checked={!!config.isGoogleNews}
           onChange={(e) => setConfig({ ...config, isGoogleNews: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
 
@@ -76,7 +76,7 @@ export const RssFeedConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) 
                   }
                   className={`py-2 px-2 rounded-lg text-xs font-medium border truncate transition-all ${
                     uiNewsMode === m.key
-                      ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow'
+                      ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
                       : 'bg-slate-800/50 border-white/10 text-slate-300 hover:bg-slate-800'
                   }`}
                 >
@@ -92,7 +92,7 @@ export const RssFeedConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) 
               <select
                 value={config.googleNewsTopic || 'TECHNOLOGY'}
                 onChange={(e) => setConfig({ ...config, googleNewsTopic: e.target.value as GoogleNewsTopic })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800/50 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-400/50"
+                className="w-full px-3 py-2 rounded-xl bg-slate-800/50 border border-white/10 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-400/50"
               >
                 {GOOGLE_NEWS_TOPICS.map((topic) => (
                   <option key={topic} value={topic} className="bg-slate-900">
@@ -159,7 +159,7 @@ export const RssFeedConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) 
           aria-label={t.widgets.rss.showThumbnails}
           checked={!!config.showThumbnail}
           onChange={(e) => setConfig({ ...config, showThumbnail: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
 
@@ -170,7 +170,7 @@ export const RssFeedConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) 
           aria-label={t.widgets.rss.showSnippet}
           checked={!!config.showDescription}
           onChange={(e) => setConfig({ ...config, showDescription: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
     </div>

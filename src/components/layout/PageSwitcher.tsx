@@ -55,7 +55,7 @@ export const PageSwitcher: React.FC = () => {
       {/* A small glyph so the strip reads as "pages" at a glance rather
           than as two stray chips — kept muted so it doesn't compete with
           the tabs themselves. */}
-      <Layers size={13} className="text-on-wallpaper-faint flex-shrink-0 mr-0.5" aria-hidden />
+      <Layers size={13} className="text-on-wallpaper-faint shrink-0 mr-0.5" aria-hidden />
       {pages.map((page, index) => (
         <div
           key={page.id}
@@ -65,9 +65,9 @@ export const PageSwitcher: React.FC = () => {
             setRenameValue(page.name);
           }}
           className={cn(
-            'group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer transition-all border flex-shrink-0',
+            'group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer transition-all border shrink-0',
             activePageId === page.id
-              ? 'bg-sky-500/20 text-sky-100 border-sky-400/40 shadow-sm'
+              ? 'bg-sky-500/20 text-sky-100 border-sky-400/40 shadow-xs'
               : 'bg-glass text-slate-300 border-white/10 hover:text-white hover:bg-slate-900/60'
           )}
         >
@@ -83,10 +83,10 @@ export const PageSwitcher: React.FC = () => {
               }}
               onClick={(e) => e.stopPropagation()}
               placeholder={getPageDisplayName(page, index, t)}
-              className="w-20 bg-transparent border-b border-sky-400/50 text-white placeholder-slate-500 focus:outline-none"
+              className="w-20 bg-transparent border-b border-sky-400/50 text-white placeholder-slate-500 focus:outline-hidden"
             />
           ) : (
-            <span className="max-w-[8rem] truncate">{getPageDisplayName(page, index, t)}</span>
+            <span className="max-w-32 truncate">{getPageDisplayName(page, index, t)}</span>
           )}
           {pages.length > 1 && renamingId !== page.id && (
             <button
@@ -107,7 +107,7 @@ export const PageSwitcher: React.FC = () => {
         <button
           type="button"
           title={t.pages.add}
-          className="flex-shrink-0 p-1.5 rounded-xl text-on-wallpaper-faint hover:text-on-wallpaper hover:bg-white/10 border border-transparent hover:border-white/10 transition-colors"
+          className="shrink-0 p-1.5 rounded-xl text-on-wallpaper-faint hover:text-on-wallpaper hover:bg-white/10 border border-transparent hover:border-white/10 transition-colors"
         >
           <Plus size={13} />
         </button>

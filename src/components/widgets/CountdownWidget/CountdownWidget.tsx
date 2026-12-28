@@ -127,21 +127,21 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
               <li
                 key={item.event.id}
                 className={cn(
-                  'group flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors',
+                  'group flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-white/3 border border-white/5 hover:bg-white/6 transition-colors',
                   item.days < 0 && 'opacity-60'
                 )}
               >
-                <span className="w-7 h-7 flex items-center justify-center rounded-lg bg-rose-500/10 text-base flex-shrink-0">
+                <span className="w-7 h-7 flex items-center justify-center rounded-lg bg-rose-500/10 text-base shrink-0">
                   {item.event.emoji || '📅'}
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="text-xs font-medium text-slate-200 truncate flex items-center gap-1">
                     {item.event.name}
-                    {item.event.repeatYearly && <Repeat size={10} className="text-slate-500 flex-shrink-0" aria-label={t.widgets.countdown.repeatYearly} />}
+                    {item.event.repeatYearly && <Repeat size={10} className="text-slate-500 shrink-0" aria-label={t.widgets.countdown.repeatYearly} />}
                   </div>
                   <div className="text-[10px] text-slate-500 truncate">{dateFormatter.format(item.when)}</div>
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="text-right shrink-0">
                   <div className={cn('text-lg font-bold leading-none tabular-nums', item.days === 0 ? 'text-rose-300' : 'text-white')}>
                     {item.days === 0 ? '🎉' : Math.abs(item.days)}
                   </div>
@@ -151,7 +151,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
                   type="button"
                   onClick={() => handleRemove(item.event)}
                   title={t.common.delete}
-                  className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded transition-all"
+                  className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded-sm transition-all"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -162,7 +162,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
       </div>
 
       {isAdding ? (
-        <form onSubmit={handleAdd} className="mt-2 pt-2 border-t border-white/5 space-y-1.5 flex-shrink-0" data-testid="countdown-form">
+        <form onSubmit={handleAdd} className="mt-2 pt-2 border-t border-white/5 space-y-1.5 shrink-0" data-testid="countdown-form">
           <div className="flex items-center gap-1.5">
             <input
               type="text"
@@ -171,7 +171,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
               placeholder="🎂"
               aria-label={t.widgets.countdown.emojiField}
               maxLength={4}
-              className="w-10 px-1.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center placeholder-slate-600 focus:outline-none focus:border-sky-400/50"
+              className="w-10 px-1.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center placeholder-slate-600 focus:outline-hidden focus:border-sky-400/50"
             />
             <input
               type="text"
@@ -180,7 +180,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
               placeholder={t.widgets.countdown.namePlaceholder}
               aria-label={t.widgets.countdown.nameField}
               autoFocus
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
             />
           </div>
           <div className="flex items-center gap-1.5">
@@ -189,7 +189,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-label={t.widgets.countdown.dateField}
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white focus:outline-none focus:border-sky-400/50 [color-scheme:dark]"
+              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white focus:outline-hidden focus:border-sky-400/50 scheme-dark"
             />
             <label className="flex items-center gap-1 text-[10px] text-slate-300 whitespace-nowrap cursor-pointer">
               <input
@@ -197,7 +197,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
                 checked={repeatYearly}
                 onChange={(e) => setRepeatYearly(e.target.checked)}
                 aria-label={t.widgets.countdown.repeatYearly}
-                className="w-3.5 h-3.5 rounded text-sky-500 bg-slate-800 border-white/20"
+                className="w-3.5 h-3.5 rounded-sm text-sky-500 bg-slate-800 border-white/20"
               />
               <Repeat size={10} />
               {t.widgets.countdown.repeatYearlyShort}
@@ -220,7 +220,7 @@ export const CountdownWidget: React.FC<CountdownWidgetProps> = ({ widgetId, conf
         <button
           type="button"
           onClick={() => setIsAdding(true)}
-          className="hide-when-short mt-2 flex items-center justify-center gap-1 py-1 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex-shrink-0"
+          className="hide-when-short mt-2 flex items-center justify-center gap-1 py-1 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-white/5 transition-colors shrink-0"
         >
           <Plus size={12} />
           {t.widgets.countdown.add}
@@ -251,7 +251,7 @@ const HeroEvent: React.FC<{ item: Resolved; label: string; dateText: string; del
     <button
       type="button"
       onClick={onRemove}
-      className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded transition-all"
+      className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded-sm transition-all"
       title={deleteTitle}
     >
       <Trash2 size={12} />

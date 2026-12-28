@@ -38,7 +38,7 @@ export const TrashTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm })
                   key={entry.id}
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/40 border border-white/10"
                 >
-                  <span className="p-1.5 rounded-lg bg-white/5 text-slate-300 flex-shrink-0" title={entry.kind === 'widget' ? t.trash.kindWidget : t.trash.kindPage}>
+                  <span className="p-1.5 rounded-lg bg-white/5 text-slate-300 shrink-0" title={entry.kind === 'widget' ? t.trash.kindWidget : t.trash.kindPage}>
                     <Icon size={14} />
                   </span>
                   <div className="flex-1 min-w-0">
@@ -109,7 +109,7 @@ export const TrashTab: React.FC<ConfirmApi> = ({ requestConfirm, closeConfirm })
                 },
               })
             }
-            className="gap-2 flex-shrink-0"
+            className="gap-2 shrink-0"
           >
             <Trash2 size={13} />
             <span>{t.trash.emptyTrash}</span>

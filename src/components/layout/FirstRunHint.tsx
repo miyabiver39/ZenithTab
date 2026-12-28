@@ -17,7 +17,7 @@ export const FirstRunHint: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 max-w-[1920px] mx-auto pb-2" role="status">
       <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-glass border border-white/10 backdrop-blur-md text-xs text-slate-200 shadow-md">
-        <Lightbulb size={14} className="text-amber-300 flex-shrink-0" />
+        <Lightbulb size={14} className="text-amber-300 shrink-0" />
         <p className="flex-1 min-w-0 leading-snug">
           <span className="inline-flex items-center gap-1 align-middle">
             <Settings size={11} className="text-slate-400" />
@@ -34,7 +34,7 @@ export const FirstRunHint: React.FC = () => {
           onClick={dismiss}
           aria-label={t.setup.hintDismiss}
           title={t.setup.hintDismiss}
-          className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
+          className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
         >
           <X size={13} />
         </button>

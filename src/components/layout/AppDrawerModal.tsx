@@ -100,7 +100,7 @@ export const AppDrawerModal: React.FC = () => {
         {/* Header */}
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-bold shadow-lg shadow-sky-500/25">
+            <div className="w-9 h-9 rounded-2xl bg-linear-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-bold shadow-lg shadow-sky-500/25">
               <Globe size={18} />
             </div>
             <div>
@@ -136,7 +136,7 @@ export const AppDrawerModal: React.FC = () => {
         </div>
 
         {/* Search & Categories Bar */}
-        <div className="px-6 py-3.5 bg-white/[0.02] border-b border-white/5 space-y-3">
+        <div className="px-6 py-3.5 bg-white/2 border-b border-white/5 space-y-3">
           {/* Search Input */}
           <div className="relative">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -146,7 +146,7 @@ export const AppDrawerModal: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.appDrawer.searchPlaceholder}
-              className="w-full pl-10 pr-4 py-2 bg-slate-800/50 border border-white/10 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400/50 transition-all"
+              className="w-full pl-10 pr-4 py-2 bg-slate-800/50 border border-white/10 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-sky-400/50 transition-all"
             />
           </div>
 
@@ -159,7 +159,7 @@ export const AppDrawerModal: React.FC = () => {
                 className={`px-3 py-1 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
                   activeCategory === cat
                     ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                    : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/5'
+                    : 'bg-white/4 text-slate-400 hover:text-white hover:bg-white/8 border border-white/5'
                 }`}
               >
                 {cat === 'all' ? t.widgets.shortcuts.allCategories : cat}
@@ -245,9 +245,9 @@ const DrawerAppCard: React.FC<{ item: ShortcutItem; onSelect: () => void }> = ({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onSelect}
-      className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/20 shadow-md hover:shadow-2xl transition-all duration-200 group text-center aspect-square"
+      className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white/3 hover:bg-white/8 border border-white/5 hover:border-white/20 shadow-md hover:shadow-2xl transition-all duration-200 group text-center aspect-square"
     >
-      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-inner overflow-hidden">
+      <div className="w-12 h-12 rounded-2xl bg-white/6 border border-white/10 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-inner overflow-hidden">
         {faviconUrl && !imgError ? (
           <img
             src={faviconUrl}

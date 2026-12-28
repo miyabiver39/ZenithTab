@@ -149,7 +149,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ widgetId, config }
               <span>{getWeatherConditionLabel(current.weatherCode, t, current.condition)}</span>
               <button
                 onClick={refresh}
-                className="text-slate-400 hover:text-white p-0.5 rounded transition-colors"
+                className="text-slate-400 hover:text-white p-0.5 rounded-sm transition-colors"
                 title={t.widgets.weather.refresh}
                 aria-label={t.widgets.weather.refresh}
               >
@@ -176,10 +176,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ widgetId, config }
           className="flex items-center justify-between gap-2 mt-2 px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-400/20 text-[11px] text-slate-200"
         >
           <span className="flex items-center gap-1.5 min-w-0">
-            <MapPin size={11} className="text-sky-300 flex-shrink-0" />
+            <MapPin size={11} className="text-sky-300 shrink-0" />
             <span className="truncate">{t.widgets.weather.offerLocation}</span>
           </span>
-          <span className="flex items-center gap-1 flex-shrink-0">
+          <span className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={handleDetectLocation}
@@ -202,7 +202,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ widgetId, config }
       {showForecast && weather?.forecast && weather.forecast.length > 0 && (
         <div className="grid grid-cols-3 gap-1.5 pt-2 mt-1 border-t border-white/10 text-center">
           {weather.forecast.slice(1, 4).map((f, idx) => (
-            <div key={idx} className="flex flex-col items-center bg-white/[0.03] p-1 rounded-lg">
+            <div key={idx} className="flex flex-col items-center bg-white/3 p-1 rounded-lg">
               <span className="text-[10px] text-slate-400">
                 {new Date(f.date).toLocaleDateString(getIntlLocale(activeLanguageCode), { weekday: 'short' })}
               </span>

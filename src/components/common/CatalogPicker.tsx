@@ -238,7 +238,7 @@ export const CatalogPicker: React.FC<CatalogPickerProps> = ({
                   setCategory('all');
                 }}
                 aria-label={t.catalog.region}
-                className="px-2 py-1 rounded-lg bg-slate-800/60 border border-white/10 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-400/50"
+                className="px-2 py-1 rounded-lg bg-slate-800/60 border border-white/10 text-xs text-white focus:outline-hidden focus:ring-2 focus:ring-sky-400/50"
               >
                 {SITE_CATALOG_LANGUAGES.map((lang) => (
                   <option key={lang} value={lang} className="bg-slate-900">
@@ -295,20 +295,20 @@ export const CatalogPicker: React.FC<CatalogPickerProps> = ({
                     className={cn(
                       'w-full flex items-center gap-2 p-2 rounded-xl border text-left transition-all',
                       isExisting
-                        ? 'bg-white/[0.02] border-white/5 text-slate-500 cursor-default'
+                        ? 'bg-white/2 border-white/5 text-slate-500 cursor-default'
                         : isSelected
                           ? 'bg-sky-500/20 border-sky-400/50 text-white'
-                          : 'bg-white/[0.04] hover:bg-white/[0.09] border-white/10 text-slate-200'
+                          : 'bg-white/4 hover:bg-white/9 border-white/10 text-slate-200'
                     )}
                   >
-                    <span className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <span className="w-7 h-7 rounded-lg bg-white/6 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
                       <Favicon url={kind === 'searchEngines' ? originOf(item.url) : item.url} isFeed={kind === 'feeds'} folder={source === 'bookmarks' && !item.url} />
                     </span>
                     <span className="flex-1 min-w-0">
                       <span className="block text-xs font-medium truncate">{item.title}</span>
                       <span className="block text-[10px] text-slate-500 truncate">{hostnameOf(item.url)}</span>
                     </span>
-                    <span className="flex-shrink-0 text-sky-300">
+                    <span className="shrink-0 text-sky-300">
                       {isExisting || isSelected ? <Check size={13} /> : mode === 'single' ? <Plus size={13} className="text-slate-500" /> : null}
                     </span>
                   </button>
@@ -347,5 +347,5 @@ export const Favicon: React.FC<{ url: string; isFeed: boolean; folder?: boolean 
   if (folder) return <Folder size={14} className="text-amber-300" />;
   if (isFeed && (!src || error)) return <Rss size={14} className="text-orange-400" />;
   if (!src || error) return <Globe size={14} className="text-sky-400" />;
-  return <img src={src} alt="" onError={() => setFailedSrc(src)} className="w-4 h-4 rounded-sm object-contain" />;
+  return <img src={src} alt="" onError={() => setFailedSrc(src)} className="w-4 h-4 rounded-xs object-contain" />;
 };

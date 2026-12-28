@@ -118,7 +118,7 @@ export const QrCodeWidget: React.FC<QrCodeWidgetProps> = ({ widgetId, config }) 
 
   return (
     <div className="w-full h-full flex flex-col gap-2 min-h-0">
-      <div className="flex items-center gap-1 flex-shrink-0">
+      <div className="flex items-center gap-1 shrink-0">
         {modes.map((m) => {
           const Icon = m.icon;
           return (
@@ -151,12 +151,12 @@ export const QrCodeWidget: React.FC<QrCodeWidgetProps> = ({ widgetId, config }) 
               ? t.widgets.qrcode.phonePlaceholder
               : t.widgets.qrcode.textPlaceholder
         }
-        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50 flex-shrink-0"
+        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50 shrink-0"
       />
 
       <div ref={areaRef} className="flex-1 min-h-0 flex items-center justify-center">
         {payload ? (
-          <div data-testid="qrcode-frame" style={{ width: side, height: side }} className="flex-shrink-0">
+          <div data-testid="qrcode-frame" style={{ width: side, height: side }} className="shrink-0">
             <canvas ref={canvasRef} className="w-full h-full rounded-lg bg-white p-1.5" />
           </div>
         ) : (
@@ -165,7 +165,7 @@ export const QrCodeWidget: React.FC<QrCodeWidgetProps> = ({ widgetId, config }) 
       </div>
 
       {payload && (
-        <div className="flex items-center gap-1.5 flex-shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={handleDownload}

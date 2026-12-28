@@ -37,7 +37,7 @@ export const Dock: React.FC = () => {
               ) : (
                 <span className="text-base leading-none">{item.icon || '🔗'}</span>
               )}
-              <span className="absolute -top-8 px-2 py-0.5 rounded-md bg-slate-900/90 text-[10px] text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow border border-white/10 whitespace-nowrap">
+              <span className="absolute -top-8 px-2 py-0.5 rounded-md bg-slate-900/90 text-[10px] text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-sm border border-white/10 whitespace-nowrap">
                 {item.label}
               </span>
             </a>

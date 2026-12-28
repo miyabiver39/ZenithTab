@@ -75,7 +75,7 @@ export const ShareSettings: React.FC = () => {
 
   return (
     <>
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-3">
         <div>
           <h4 className="text-xs font-semibold text-white">{t.share.title}</h4>
           <p className="text-xs text-slate-400 mt-1">{t.share.desc}</p>
@@ -100,7 +100,7 @@ export const ShareSettings: React.FC = () => {
             placeholder="zt1.…"
             rows={2}
             spellCheck={false}
-            className="w-full px-3 py-2 rounded-xl bg-slate-900/60 border border-white/10 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50 resize-y"
+            className="w-full px-3 py-2 rounded-xl bg-slate-900/60 border border-white/10 text-xs font-mono text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50 resize-y"
           />
           {preview && 'error' in preview && <p className="text-xs text-rose-400">{t.share.invalid}</p>}
           {preview && 'payload' in preview && (
@@ -170,7 +170,7 @@ const ShareCodeModal: React.FC<{ code: string; onClose: () => void }> = ({ code,
           rows={4}
           aria-label={t.share.codeTitle}
           onFocus={(e) => e.currentTarget.select()}
-          className="w-full px-3 py-2 rounded-xl bg-slate-900/60 border border-white/10 text-[11px] font-mono text-slate-200 break-all resize-none focus:outline-none focus:border-sky-400/50"
+          className="w-full px-3 py-2 rounded-xl bg-slate-900/60 border border-white/10 text-[11px] font-mono text-slate-200 break-all resize-none focus:outline-hidden focus:border-sky-400/50"
         />
         <div className="flex items-center justify-between gap-3">
           <span className="text-[11px] text-slate-500">{t.share.codeSize.replace('{n}', String(code.length))}</span>
@@ -218,7 +218,7 @@ const SyncSettings: React.FC = () => {
   };
 
   return (
-    <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+    <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-2">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
@@ -227,14 +227,14 @@ const SyncSettings: React.FC = () => {
           </h4>
           <p className="text-xs text-slate-400 mt-1">{t.sync.desc}</p>
         </div>
-        <label className="flex items-center gap-2 text-[11px] text-slate-300 whitespace-nowrap cursor-pointer flex-shrink-0">
+        <label className="flex items-center gap-2 text-[11px] text-slate-300 whitespace-nowrap cursor-pointer shrink-0">
           <input
             type="checkbox"
             checked={enabled}
             disabled={!available}
             onChange={(e) => void toggle(e.target.checked)}
             aria-label={t.sync.enable}
-            className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20 disabled:opacity-40"
+            className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20 disabled:opacity-40"
           />
           <span>{t.sync.enable}</span>
         </label>
@@ -242,7 +242,7 @@ const SyncSettings: React.FC = () => {
       {!available && <p className="text-[11px] text-slate-500">{t.sync.unavailable}</p>}
       {enabled && syncSkipped.length > 0 && (
         <p className="text-[11px] text-amber-300/90 flex items-start gap-1.5" role="alert">
-          <AlertTriangle size={12} className="flex-shrink-0 mt-0.5" />
+          <AlertTriangle size={12} className="shrink-0 mt-0.5" />
           <span>{t.sync.skipped.replace('{items}', syncSkipped.map((k) => SYNC_KEY_LABEL[k](t)).join(', '))}</span>
         </p>
       )}

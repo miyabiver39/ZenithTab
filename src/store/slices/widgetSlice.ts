@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 import { DashboardWidget, ResponsiveLayouts } from '../../types/widget';
 import { DEFAULT_WIDGETS, DEFAULT_LAYOUTS } from '../../services/storageService';
 import { getTranslation, resolveLanguageCode } from '../../i18n/resolve';
@@ -33,7 +33,7 @@ export const createWidgetSlice: DashboardSliceCreator<WidgetSlice> = (set, get) 
 
       // Place at the bottom of the current layout per breakpoint (never use Infinity:
       // in react-grid-layout, Infinity causes an infinite compaction while-loop).
-      const newLayout: Layout = {
+      const newLayout: LayoutItem = {
         i: id,
         x: 0,
         y: calculateBottomY(layouts.lg || []),

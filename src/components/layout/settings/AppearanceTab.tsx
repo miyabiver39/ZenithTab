@@ -88,7 +88,7 @@ export const AppearanceTab: React.FC = () => {
           checked={appearance.adaptiveTextColor !== false}
           onChange={(e) => updateAppearance({ adaptiveTextColor: e.target.checked })}
           aria-label={t.settings.adaptiveTextColor}
-          className="mt-0.5 w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20 flex-shrink-0"
+          className="mt-0.5 w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20 shrink-0"
         />
         <span>
           <span className="block text-xs font-medium text-slate-200">{t.settings.adaptiveTextColor}</span>

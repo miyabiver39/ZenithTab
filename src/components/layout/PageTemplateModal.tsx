@@ -37,7 +37,7 @@ export const PageTemplateModal: React.FC<PageTemplateModalProps> = ({ isOpen, on
             <div
               key={id}
               data-testid={`template-card-${id}`}
-              className="p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all flex flex-col justify-between group select-none"
+              className="p-3.5 rounded-xl bg-white/4 hover:bg-white/8 border border-white/10 transition-all flex flex-col justify-between group select-none"
             >
               <div className="flex items-start gap-2.5 mb-3">
                 <div className="p-2 rounded-xl border bg-sky-500/10 border-sky-400/20 text-sky-300">

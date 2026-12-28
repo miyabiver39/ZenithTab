@@ -32,7 +32,7 @@ export const IframeConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
           aria-label={t.widgets.iframe.allowScroll}
           checked={!!config.allowScroll}
           onChange={(e) => setConfig({ ...config, allowScroll: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
     </div>

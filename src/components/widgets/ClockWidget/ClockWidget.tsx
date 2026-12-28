@@ -72,7 +72,7 @@ export const ClockWidget: React.FC<ClockWidgetProps> = ({ config }) => {
             />
           )}
           {/* Center pin */}
-          <div className="w-2.5 h-2.5 rounded-full bg-white z-10 shadow-sm" />
+          <div className="w-2.5 h-2.5 rounded-full bg-white z-10 shadow-xs" />
         </div>
 
         {showDate && (
@@ -97,7 +97,7 @@ export const ClockWidget: React.FC<ClockWidgetProps> = ({ config }) => {
         {timeFormatted}
       </div>
       {showDate && (
-        <div className="hide-when-short text-xs sm:text-sm font-medium text-slate-300 mt-1.5 drop-shadow">
+        <div className="hide-when-short text-xs sm:text-sm font-medium text-slate-300 mt-1.5 drop-shadow-sm">
           {dateFormatted}
         </div>
       )}
