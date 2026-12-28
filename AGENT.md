@@ -59,7 +59,8 @@ zenith-tab/
 │   ├── types/                 # TypeScript type contracts
 │   ├── utils/                 # cn, date, rssParser, storage, favicon, smartInput, worldClock, todaySummary, dropLink
 │   ├── newtab.html            # Entry HTML
-│   ├── newtab.tsx             # Root React component
+│   ├── newtab.tsx             # Entry point (createRoot only; keep components out)
+│   ├── App.tsx                # Root React component
 │   └── index.css              # Tailwind and Glassmorphism styling
 ├── tests/
 │   ├── unit/                  # Unit tests (rssParser, storage, i18n, weather)

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { crx } from '@crxjs/vite-plugin';
-import manifest from './manifest.json';
+import manifest from './manifest.json' with { type: 'json' };
 import path from 'path';
 
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   server: {
@@ -26,7 +26,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        newtab: path.resolve(__dirname, 'newtab.html'),
+        newtab: path.resolve(import.meta.dirname, 'newtab.html'),
       },
       output: {
         // The new tab is loaded from disk, so this isn't about download size:

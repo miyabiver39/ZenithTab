@@ -19,6 +19,7 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/types/**',
         'src/newtab.tsx', // entry point
+        'src/App.tsx', // app shell, covered by E2E
         // Locale files are pure data and would inflate the number; the
         // background worker only runs inside Chrome.
         'src/i18n/locales/**',
@@ -28,7 +29,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 });
