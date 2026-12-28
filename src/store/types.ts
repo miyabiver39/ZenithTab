@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 import { StateCreator } from 'zustand';
 import { DashboardWidget, ResponsiveLayouts, WidgetType, DashboardPageMeta, DashboardPageData, TrashEntry } from '../types/widget';
 import { WallpaperSettings, AppearanceSettings, DockItem, KeyboardShortcutBinding } from '../types/settings';
@@ -45,7 +45,7 @@ export interface WidgetSlice {
    * in-widget deletions — a task, a note page, a shortcut tile.
    */
   updateWidgetConfigUndoable: (id: string, config: Record<string, any>, label: string) => void;
-  updateLayouts: (currentLayout: Layout[], allLayouts: ResponsiveLayouts) => void;
+  updateLayouts: (currentLayout: LayoutItem[], allLayouts: ResponsiveLayouts) => void;
 }
 
 /** Multi-page dashboard: `widgets`/`layouts` always mirror the active page; `pageData` holds every page. */

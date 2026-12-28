@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 import { ResponsiveLayouts } from '../types/widget';
 import { getWidgetMeta } from '../components/widgets/widgetDefinitions';
 
@@ -17,7 +17,7 @@ export function toSafeInt(val: unknown, fallback: number = 0): number {
  * Sanitizes an individual Layout item so that it never contains null, NaN,
  * Infinity, or negative numbers that can cause react-grid-layout infinite loops.
  */
-export function sanitizeLayout(layout: any): Layout {
+export function sanitizeLayout(layout: any): LayoutItem {
   if (!layout || typeof layout !== 'object') {
     return {
       i: 'widget-unknown',
@@ -56,7 +56,7 @@ export function sanitizeLayout(layout: any): Layout {
  * Calculates the next available bottom Y coordinate for a list of layouts.
  * Computes max(item.y + item.h). Guaranteed to return a finite non-negative integer.
  */
-export function calculateBottomY(layouts: Layout[]): number {
+export function calculateBottomY(layouts: LayoutItem[]): number {
   if (!Array.isArray(layouts) || layouts.length === 0) return 0;
   return layouts.reduce((maxY, item) => {
     const safeY = toSafeInt(item.y, 0);
@@ -69,7 +69,7 @@ export function calculateBottomY(layouts: Layout[]): number {
  * Sanitizes all responsive layouts (lg, md, sm, xs, xxs).
  */
 export function sanitizeResponsiveLayouts(layouts: any): ResponsiveLayouts {
-  const sanitizeList = (list: any): Layout[] => {
+  const sanitizeList = (list: any): LayoutItem[] => {
     if (!Array.isArray(list)) return [];
     return list.map(sanitizeLayout);
   };

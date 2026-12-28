@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 import {
   DashboardWidget,
   DashboardPageMeta,
@@ -27,7 +27,7 @@ export const MAX_TRASH_ENTRIES = 50;
 
 export function createTrashedWidget(
   widget: DashboardWidget,
-  layouts: Partial<Record<GridBreakpoint, Layout>>,
+  layouts: Partial<Record<GridBreakpoint, LayoutItem>>,
   sourcePageId: string,
   sourcePageName: string,
   now = Date.now()
@@ -71,11 +71,11 @@ export function sanitizeTrash(raw: unknown): TrashEntry[] {
   });
 }
 
-const overlaps = (a: Layout, b: Layout) =>
+const overlaps = (a: LayoutItem, b: LayoutItem) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
 /** First row below everything on the breakpoint. Always a finite number (see #20 for why that matters). */
-function bottomRow(list: Layout[]): number {
+function bottomRow(list: LayoutItem[]): number {
   let bottom = 0;
   for (const l of list) {
     const end = (Number.isFinite(l.y) ? l.y : 0) + (Number.isFinite(l.h) ? l.h : 1);
@@ -90,15 +90,15 @@ function bottomRow(list: Layout[]): number {
  * clamped to the breakpoint's columns).
  */
 export function placeRestoredLayout(
-  existing: Layout[],
+  existing: LayoutItem[],
   widgetId: string,
-  saved: Layout | undefined,
-  fallback: Layout,
+  saved: LayoutItem | undefined,
+  fallback: LayoutItem,
   cols: number
-): Layout {
-  const wanted: Layout = { ...(saved || fallback), i: widgetId };
+): LayoutItem {
+  const wanted: LayoutItem = { ...(saved || fallback), i: widgetId };
   const w = Math.max(1, Math.min(wanted.w || 1, cols));
-  const candidate: Layout = { ...wanted, w, x: Math.min(Math.max(0, wanted.x || 0), cols - w), y: Math.max(0, wanted.y || 0) };
+  const candidate: LayoutItem = { ...wanted, w, x: Math.min(Math.max(0, wanted.x || 0), cols - w), y: Math.max(0, wanted.y || 0) };
   const others = existing.filter((l) => l.i !== widgetId);
   if (Number.isFinite(candidate.y) && !others.some((l) => overlaps(candidate, l))) return candidate;
   return { ...candidate, x: 0, y: bottomRow(others) };
@@ -108,7 +108,7 @@ export function placeRestoredLayout(
 export function layoutsWithRestoredWidget(
   layouts: ResponsiveLayouts,
   widget: DashboardWidget,
-  saved: Partial<Record<GridBreakpoint, Layout>>
+  saved: Partial<Record<GridBreakpoint, LayoutItem>>
 ): ResponsiveLayouts {
   const next = { ...layouts } as ResponsiveLayouts;
   for (const bp of GRID_BREAKPOINT_KEYS) {
@@ -120,7 +120,7 @@ export function layoutsWithRestoredWidget(
 
 /** Re-ids a trashed widget (and its saved layouts) when its id is already in use again. */
 export function withFreshWidgetId(entry: TrashedWidget, id: string): TrashedWidget {
-  const layouts: Partial<Record<GridBreakpoint, Layout>> = {};
+  const layouts: Partial<Record<GridBreakpoint, LayoutItem>> = {};
   for (const bp of GRID_BREAKPOINT_KEYS) {
     const l = entry.layouts[bp];
     if (l) layouts[bp] = { ...l, i: id };

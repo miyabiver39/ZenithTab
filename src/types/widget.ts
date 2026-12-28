@@ -1,4 +1,4 @@
-import { Layout } from 'react-grid-layout';
+import type { LayoutItem } from 'react-grid-layout';
 
 export type WidgetType =
   | 'clock'
@@ -241,15 +241,15 @@ export interface DashboardWidget {
   type: WidgetType;
   title: string;
   config: Record<string, any>;
-  layout: Layout;
+  layout: LayoutItem;
 }
 
 export interface ResponsiveLayouts {
-  lg: Layout[];
-  md: Layout[];
-  sm: Layout[];
-  xs: Layout[];
-  [key: string]: Layout[];
+  lg: LayoutItem[];
+  md: LayoutItem[];
+  sm: LayoutItem[];
+  xs: LayoutItem[];
+  [key: string]: LayoutItem[];
 }
 
 export interface DashboardPageMeta {
@@ -274,7 +274,7 @@ interface TrashEntryBase {
 export interface TrashedWidget extends TrashEntryBase {
   kind: 'widget';
   widget: DashboardWidget;
-  layouts: Partial<Record<GridBreakpoint, Layout>>;
+  layouts: Partial<Record<GridBreakpoint, LayoutItem>>;
   sourcePageId: string;
   /** Display name at deletion time, so the row still reads well if the page is gone. */
   sourcePageName: string;
