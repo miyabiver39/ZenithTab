@@ -46,7 +46,7 @@ const EngineMark: React.FC<{ engine: ResolvedEngine; size: number }> = ({ engine
   if (Icon) return <Icon size={size} className={engine.color} />;
   if (engine.emoji) return <span className="leading-none text-center" style={{ fontSize: size - 2, width: size }}>{engine.emoji}</span>;
   return (
-    <span className="flex items-center justify-center flex-shrink-0 overflow-hidden [&>img]:w-full [&>img]:h-full [&>svg]:w-full [&>svg]:h-full" style={{ width: size, height: size }}>
+    <span className="flex items-center justify-center shrink-0 overflow-hidden [&>img]:w-full [&>img]:h-full [&>svg]:w-full [&>svg]:h-full" style={{ width: size, height: size }}>
       <Favicon url={engine.homeUrl || ''} isFeed={false} />
     </span>
   );
@@ -222,7 +222,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white transition-all mr-2 flex-shrink-0 active:scale-95"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 text-white transition-all mr-2 shrink-0 active:scale-95"
               title={t.widgets.search.switchEngine}
               aria-label={t.widgets.search.switchEngine}
             >
@@ -241,7 +241,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
                 ref={menuRef}
                 role="menu"
                 style={{ position: 'fixed', top: menuPosition.top, left: menuPosition.left }}
-                className="w-44 bg-slate-900/95 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-2xl py-1.5 z-[9999] animate-fade-in"
+                className="w-44 bg-slate-900/95 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-2xl py-1.5 z-9999 animate-fade-in"
               >
                 {engineKeys.map((key) => {
                   const eng = engines[key];
@@ -289,7 +289,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.widgets.search.placeholder}
-            className="flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none min-w-0 px-1"
+            className="flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-hidden min-w-0 px-1"
           />
 
           {smartTools && (
@@ -300,7 +300,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
               aria-label={t.widgets.search.smart.helpButton}
               aria-expanded={isHelpOpen || isHelpQuery(query)}
               className={cn(
-                'p-2 rounded-xl transition-colors flex-shrink-0',
+                'p-2 rounded-xl transition-colors shrink-0',
                 isHelpOpen || isHelpQuery(query) ? 'text-sky-300 bg-sky-500/15' : 'text-slate-400 hover:text-sky-300 hover:bg-white/10'
               )}
             >
@@ -310,7 +310,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
 
           <button
             type="submit"
-            className="p-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white transition-colors flex-shrink-0 shadow-md shadow-sky-500/20 ml-1.5 active:scale-95"
+            className="p-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white transition-colors shrink-0 shadow-md shadow-sky-500/20 ml-1.5 active:scale-95"
             title={t.common.search}
             aria-label={t.common.search}
           >
@@ -344,7 +344,7 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({ widgetId, config }) 
                   onClick={() => setSelectedEngine(key)}
                   className={`flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium transition-all ${
                     isSelected
-                      ? 'bg-sky-500/20 text-on-wallpaper-accent border border-sky-400/30 shadow-sm'
+                      ? 'bg-sky-500/20 text-on-wallpaper-accent border border-sky-400/30 shadow-xs'
                       : 'text-on-wallpaper-faint hover:text-on-wallpaper-muted hover:bg-white/5 border border-transparent'
                   }`}
                 >

@@ -207,7 +207,7 @@ export const SearchConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
                 >
                   <Star size={14} fill={isDefault ? 'currentColor' : 'none'} />
                 </button>
-                <span className="w-5 h-5 flex items-center justify-center flex-shrink-0">
+                <span className="w-5 h-5 flex items-center justify-center shrink-0">
                   {row.emoji ? (
                     <span className="text-sm leading-none">{row.emoji}</span>
                   ) : (
@@ -218,7 +218,7 @@ export const SearchConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-xs font-semibold text-white truncate">{row.name}</span>
                     {isDefault && (
-                      <span className="px-1.5 py-px rounded text-[9px] font-semibold bg-sky-500/20 text-sky-200 flex-shrink-0">
+                      <span className="px-1.5 py-px rounded-sm text-[9px] font-semibold bg-sky-500/20 text-sky-200 shrink-0">
                         {t.widgets.search.defaultBadge}
                       </span>
                     )}
@@ -260,7 +260,7 @@ export const SearchConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
         </div>
 
         {isManualOpen && (
-          <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+          <div className="p-3 rounded-xl bg-white/3 border border-white/10 space-y-2">
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_56px] gap-2">
               <Input
                 value={newEngineName}
@@ -307,7 +307,7 @@ export const SearchConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
           aria-label={t.widgets.search.openInNewTab}
           checked={config.openInNewTab !== false}
           onChange={(e) => setConfig({ ...config, openInNewTab: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
 
@@ -321,11 +321,11 @@ export const SearchConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =
           aria-label={t.widgets.search.smart.setting}
           checked={config.smartTools !== false}
           onChange={(e) => setConfig({ ...config, smartTools: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20 flex-shrink-0"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20 shrink-0"
         />
       </div>
       {config.smartTools !== false && (
-        <div className="rounded-xl bg-white/[0.03] border border-white/10">
+        <div className="rounded-xl bg-white/3 border border-white/10">
           <button
             type="button"
             onClick={() => setShowExamples((open) => !open)}

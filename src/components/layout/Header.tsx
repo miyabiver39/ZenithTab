@@ -57,7 +57,7 @@ export const Header: React.FC = () => {
     <header className="w-full px-6 py-3.5 flex items-center justify-between z-30 select-none">
       {/* Brand & Logo with Greeting */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20 text-white font-black text-sm">
+        <div className="w-8 h-8 rounded-xl bg-linear-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20 text-white font-black text-sm">
           Z
         </div>
         <div>

@@ -68,7 +68,7 @@ export const QuickAccessWidget: React.FC<QuickAccessWidgetProps> = ({ config }) 
   return (
     <div className="w-full h-full flex flex-col min-h-0 select-none">
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/5">
-        <div className="flex items-center gap-1 bg-white/[0.05] p-0.5 rounded-lg border border-white/5">
+        <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-lg border border-white/5">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -78,7 +78,7 @@ export const QuickAccessWidget: React.FC<QuickAccessWidgetProps> = ({ config }) 
                 onClick={() => setView(tab.key)}
                 className={cn(
                   'flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium transition-all',
-                  view === tab.key ? 'bg-sky-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+                  view === tab.key ? 'bg-sky-500 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'
                 )}
               >
                 <Icon size={11} />
@@ -92,7 +92,7 @@ export const QuickAccessWidget: React.FC<QuickAccessWidgetProps> = ({ config }) 
           onClick={() => void load()}
           disabled={isLoading}
           title={t.common.refresh}
-          className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors disabled:opacity-50"
+          className="p-1 text-slate-400 hover:text-white rounded-sm hover:bg-white/10 transition-colors disabled:opacity-50"
         >
           <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} />
         </button>
@@ -125,7 +125,7 @@ export const QuickAccessWidget: React.FC<QuickAccessWidgetProps> = ({ config }) 
                 rel="noopener noreferrer"
                 onClick={(e) => void handleClick(item, e)}
                 title={item.url}
-                className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-sky-400/30 transition-all group"
+                className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-white/3 hover:bg-white/8 border border-white/5 hover:border-sky-400/30 transition-all group"
               >
                 <Favicon item={item} size="w-7 h-7" />
                 <span className="text-[11px] text-slate-200 group-hover:text-sky-300 truncate w-full text-center">{item.title}</span>
@@ -142,7 +142,7 @@ export const QuickAccessWidget: React.FC<QuickAccessWidgetProps> = ({ config }) 
                 rel="noopener noreferrer"
                 onClick={(e) => void handleClick(item, e)}
                 title={item.url}
-                className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-white/[0.06] transition-colors group"
+                className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-white/6 transition-colors group"
               >
                 <Favicon item={item} size="w-5 h-5" />
                 <div className="flex-1 min-w-0">
@@ -162,7 +162,7 @@ const Favicon: React.FC<{ item: QuickAccessItem; size: string }> = ({ item, size
   const [failed, setFailed] = useState(false);
   if (!item.faviconUrl || failed) {
     return (
-      <span className={cn(size, 'flex items-center justify-center rounded-md bg-slate-800/80 text-slate-400 flex-shrink-0')}>
+      <span className={cn(size, 'flex items-center justify-center rounded-md bg-slate-800/80 text-slate-400 shrink-0')}>
         <Globe size={12} />
       </span>
     );
@@ -172,7 +172,7 @@ const Favicon: React.FC<{ item: QuickAccessItem; size: string }> = ({ item, size
       src={item.faviconUrl}
       alt=""
       onError={() => setFailed(true)}
-      className={cn(size, 'rounded-md bg-slate-800/60 p-0.5 object-contain flex-shrink-0')}
+      className={cn(size, 'rounded-md bg-slate-800/60 p-0.5 object-contain shrink-0')}
     />
   );
 };

@@ -98,11 +98,11 @@ export const DockTab: React.FC = () => {
                   setDragOverDockId(null);
                 }}
                 title={t.settings.dock.dragToReorder}
-                className="cursor-grab active:cursor-grabbing text-slate-500 hover:text-white flex-shrink-0"
+                className="cursor-grab active:cursor-grabbing text-slate-500 hover:text-white shrink-0"
               >
                 <GripVertical size={14} />
               </span>
-              <div className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/5 text-slate-300 flex-shrink-0">
+              <div className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/5 text-slate-300 shrink-0">
                 {Icon ? <Icon size={14} /> : <span className="text-sm leading-none">{item.icon || '🔗'}</span>}
               </div>
               <div className="flex-1 min-w-0">
@@ -141,7 +141,7 @@ export const DockTab: React.FC = () => {
       </div>
 
       {/* Add new item */}
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-xs font-semibold text-white">{t.settings.dock.addTitle}</h4>
           <Button variant="secondary" size="sm" onClick={() => setIsPickerOpen(true)} className="gap-1.5">
@@ -158,7 +158,7 @@ export const DockTab: React.FC = () => {
               value={newDockLabel}
               onChange={(e) => setNewDockLabel(e.target.value)}
               placeholder={t.settings.dock.labelPlaceholder}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
             />
           </div>
           <div>
@@ -168,7 +168,7 @@ export const DockTab: React.FC = () => {
               value={newDockUrl}
               onChange={(e) => setNewDockUrl(e.target.value)}
               placeholder="example.com"
-              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
             />
           </div>
         </div>
@@ -204,7 +204,7 @@ export const DockTab: React.FC = () => {
             onChange={(e) => setNewDockCustomIcon(e.target.value)}
             placeholder={t.settings.dock.customIconPlaceholder}
             maxLength={4}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
           />
         </div>
 

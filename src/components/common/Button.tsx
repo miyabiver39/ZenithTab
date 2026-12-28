@@ -9,13 +9,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'glass', size = 'md', children, disabled, ...props }, ref) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-sky-400/50 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] select-none';
+      'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-hidden focus:ring-2 focus:ring-sky-400/50 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] select-none';
 
     const variants = {
       primary:
         'bg-sky-500 hover:bg-sky-400 text-white shadow-lg shadow-sky-500/25 border border-sky-400/30',
       secondary:
-        'bg-white/20 hover:bg-white/30 text-white border border-white/20 shadow-sm backdrop-blur-md',
+        'bg-white/20 hover:bg-white/30 text-white border border-white/20 shadow-xs backdrop-blur-md',
       ghost:
         'bg-transparent hover:bg-white/10 text-white/90 hover:text-white',
       danger:

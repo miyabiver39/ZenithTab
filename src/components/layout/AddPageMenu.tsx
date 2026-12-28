@@ -107,7 +107,7 @@ export const AddPageMenu: React.FC<AddPageMenuProps> = ({ children, align = 'lef
             ref={menuRef}
             role="menu"
             style={{ position: 'fixed', top: position.top, left: position.left, width: MENU_WIDTH }}
-            className="z-[9999] p-1.5 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/15 shadow-2xl animate-fade-in"
+            className="z-9999 p-1.5 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/15 shadow-2xl animate-fade-in"
           >
             {options.map(({ icon: Icon, label, sub, mode }) => (
               <button
@@ -117,7 +117,7 @@ export const AddPageMenu: React.FC<AddPageMenuProps> = ({ children, align = 'lef
                 onClick={() => choose(mode)}
                 className="w-full flex items-start gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-white/10 transition-colors"
               >
-                <Icon size={15} className="mt-0.5 text-sky-400 flex-shrink-0" />
+                <Icon size={15} className="mt-0.5 text-sky-400 shrink-0" />
                 <span className="min-w-0">
                   <span className="block text-xs font-medium text-white">{label}</span>
                   <span className="block text-[11px] text-slate-400 leading-snug">{sub}</span>

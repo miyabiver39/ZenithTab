@@ -73,7 +73,7 @@ export const QuickAccessConfig: React.FC<ConfigFormProps> = ({ config, setConfig
           aria-label={t.widgets.quickaccess.openInNewTab}
           checked={config.openInNewTab !== false}
           onChange={(e) => setConfig({ ...config, openInNewTab: e.target.checked })}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </div>
     </div>

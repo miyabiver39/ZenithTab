@@ -58,7 +58,7 @@ export const BookmarkWidget: React.FC<BookmarkWidgetProps> = ({ config }) => {
             value={searchQuery}
             onChange={(e) => searchBookmarks(e.target.value)}
             placeholder={t.widgets.bookmarks.searchPlaceholder}
-            className="w-full pl-8 pr-3 py-1 bg-slate-800/40 border border-white/10 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+            className="w-full pl-8 pr-3 py-1 bg-slate-800/40 border border-white/10 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-sky-400"
           />
         </div>
 
@@ -73,7 +73,7 @@ export const BookmarkWidget: React.FC<BookmarkWidgetProps> = ({ config }) => {
             </button>
             {folderPath.map((folder, index) => (
               <React.Fragment key={folder.id}>
-                <ChevronRight size={10} className="text-slate-500 flex-shrink-0" />
+                <ChevronRight size={10} className="text-slate-500 shrink-0" />
                 <button
                   onClick={() => navigateToBreadcrumb(index)}
                   className={`hover:text-white truncate max-w-[100px] transition-colors ${
@@ -137,7 +137,7 @@ const BookmarkGridCard: React.FC<{
     return (
       <button
         onClick={onOpenFolder}
-        className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/5 hover:border-white/15 transition-all text-center group"
+        className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/4 hover:bg-white/9 border border-white/5 hover:border-white/15 transition-all text-center group"
       >
         <Folder size={22} className="text-amber-400 mb-1.5 group-hover:scale-110 transition-transform" />
         <span className="text-xs font-medium text-slate-200 truncate w-full group-hover:text-white">
@@ -155,7 +155,7 @@ const BookmarkGridCard: React.FC<{
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/5 hover:border-white/15 transition-all text-center group"
+      className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/4 hover:bg-white/9 border border-white/5 hover:border-white/15 transition-all text-center group"
     >
       {showFavicons && item.faviconUrl && !imgError ? (
         <img
@@ -188,15 +188,15 @@ const BookmarkListItem: React.FC<{
     return (
       <button
         onClick={onOpenFolder}
-        className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] transition-colors text-left group"
+        className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/3 hover:bg-white/8 transition-colors text-left group"
       >
         <div className="flex items-center gap-2 overflow-hidden">
-          <Folder size={16} className="text-amber-400 flex-shrink-0" />
+          <Folder size={16} className="text-amber-400 shrink-0" />
           <span className="text-xs text-slate-200 truncate group-hover:text-white">
             {item.title}
           </span>
         </div>
-        <ChevronRight size={14} className="text-slate-400 flex-shrink-0" />
+        <ChevronRight size={14} className="text-slate-400 shrink-0" />
       </button>
     );
   }
@@ -206,7 +206,7 @@ const BookmarkListItem: React.FC<{
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] transition-colors text-left group"
+      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/3 hover:bg-white/8 transition-colors text-left group"
     >
       <div className="flex items-center gap-2 overflow-hidden">
         {showFavicons && item.faviconUrl && !imgError ? (
@@ -214,16 +214,16 @@ const BookmarkListItem: React.FC<{
             src={item.faviconUrl}
             alt=""
             onError={() => setImgError(true)}
-            className="w-4 h-4 rounded-sm flex-shrink-0"
+            className="w-4 h-4 rounded-xs shrink-0"
           />
         ) : (
-          <Globe size={16} className="text-sky-400 flex-shrink-0" />
+          <Globe size={16} className="text-sky-400 shrink-0" />
         )}
         <span className="text-xs text-slate-200 truncate group-hover:text-sky-300">
           {item.title}
         </span>
       </div>
-      <ExternalLink size={12} className="text-slate-500 group-hover:text-slate-300 flex-shrink-0 ml-2" />
+      <ExternalLink size={12} className="text-slate-500 group-hover:text-slate-300 shrink-0 ml-2" />
     </a>
   );
 };

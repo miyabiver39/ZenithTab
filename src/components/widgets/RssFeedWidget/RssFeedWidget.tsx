@@ -83,7 +83,7 @@ export const RssFeedWidget: React.FC<RssFeedWidgetProps> = ({ widgetId, config }
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t.widgets.rss.searchHint}
               autoFocus
-              className="flex-1 px-2.5 py-1 bg-slate-800/40 border border-white/10 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+              className="flex-1 px-2.5 py-1 bg-slate-800/40 border border-white/10 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-sky-400"
             />
             <button
               type="submit"
@@ -102,7 +102,7 @@ export const RssFeedWidget: React.FC<RssFeedWidgetProps> = ({ widgetId, config }
         ) : (
           <>
             <div className="flex items-center gap-1.5 overflow-hidden">
-              <Newspaper size={14} className="text-sky-400 flex-shrink-0" />
+              <Newspaper size={14} className="text-sky-400 shrink-0" />
               <span className="text-[11px] text-slate-400 truncate">
                 {isGoogleNews ? `Google News: ${newsLabel}` : t.widgets.rss.liveFeed}
               </span>
@@ -110,7 +110,7 @@ export const RssFeedWidget: React.FC<RssFeedWidgetProps> = ({ widgetId, config }
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setIsSearching(true)}
-                className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors"
+                className="p-1 text-slate-400 hover:text-white rounded-sm hover:bg-white/10 transition-colors"
                 title={t.widgets.rss.searchGoogleNews}
                 aria-label={t.widgets.rss.searchGoogleNews}
               >
@@ -119,7 +119,7 @@ export const RssFeedWidget: React.FC<RssFeedWidgetProps> = ({ widgetId, config }
               <button
                 onClick={refresh}
                 disabled={isLoading}
-                className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors disabled:opacity-50"
+                className="p-1 text-slate-400 hover:text-white rounded-sm hover:bg-white/10 transition-colors disabled:opacity-50"
                 title={t.widgets.rss.refreshFeed}
                 aria-label={t.widgets.rss.refreshFeed}
               >
@@ -178,14 +178,14 @@ export const RssFeedWidget: React.FC<RssFeedWidgetProps> = ({ widgetId, config }
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pt-2 block group hover:bg-white/[0.03] p-1.5 rounded-xl transition-all"
+                className="pt-2 block group hover:bg-white/3 p-1.5 rounded-xl transition-all"
               >
                 <div className="flex gap-2.5 items-start">
                   {showThumbnail && thumbnailUrl && (
                     <img
                       src={thumbnailUrl}
                       alt=""
-                      className={`rounded-lg flex-shrink-0 bg-slate-800 border border-white/5 group-hover:scale-105 transition-transform ${
+                      className={`rounded-lg shrink-0 bg-slate-800 border border-white/5 group-hover:scale-105 transition-transform ${
                         isFallbackFavicon ? 'w-6 h-6 object-contain p-1' : 'w-14 h-14 object-cover'
                       }`}
                       onError={(e) => {

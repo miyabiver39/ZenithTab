@@ -91,7 +91,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
                   key={habit.id}
                   className={cn(
                     'group flex items-center gap-2 px-2 py-1.5 rounded-xl border transition-colors',
-                    done ? 'bg-lime-400/10 border-lime-400/20' : 'bg-white/[0.03] border-white/5 hover:bg-white/[0.06]'
+                    done ? 'bg-lime-400/10 border-lime-400/20' : 'bg-white/3 border-white/5 hover:bg-white/6'
                   )}
                 >
                   <button
@@ -100,16 +100,16 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
                     aria-label={`${done ? t.widgets.habits.uncheck : t.widgets.habits.check}: ${habit.name}`}
                     aria-pressed={done}
                     className={cn(
-                      'w-6 h-6 rounded-lg border flex items-center justify-center flex-shrink-0 transition-all active:scale-90',
+                      'w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all active:scale-90',
                       done ? 'bg-lime-400 border-lime-300 text-slate-900' : 'border-white/20 text-transparent hover:border-lime-400/60'
                     )}
                   >
                     <Check size={14} strokeWidth={3} />
                   </button>
-                  <span className="text-sm leading-none flex-shrink-0">{habit.emoji || '✅'}</span>
+                  <span className="text-sm leading-none shrink-0">{habit.emoji || '✅'}</span>
                   <span className={cn('flex-1 min-w-0 text-xs truncate', done ? 'text-lime-100' : 'text-slate-200')}>{habit.name}</span>
                   {showWeek && (
-                    <div className="hidden sm:flex items-center gap-0.5 flex-shrink-0" data-testid="habit-week" aria-hidden>
+                    <div className="hidden sm:flex items-center gap-0.5 shrink-0" data-testid="habit-week" aria-hidden>
                       {week.map((day) => (
                         <span
                           key={day}
@@ -123,7 +123,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
                     </div>
                   )}
                   <span
-                    className={cn('flex items-center gap-0.5 text-[11px] font-semibold tabular-nums flex-shrink-0 w-9 justify-end', streak > 0 ? 'text-orange-300' : 'text-slate-600')}
+                    className={cn('flex items-center gap-0.5 text-[11px] font-semibold tabular-nums shrink-0 w-9 justify-end', streak > 0 ? 'text-orange-300' : 'text-slate-600')}
                     title={t.widgets.habits.streak.replace('{n}', String(streak))}
                   >
                     <Flame size={11} />
@@ -133,7 +133,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
                     type="button"
                     onClick={() => handleRemove(habit)}
                     title={t.common.delete}
-                    className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded transition-all"
+                    className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded-sm transition-all"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -144,7 +144,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
         )}
       </div>
 
-      <form onSubmit={handleAdd} className="mt-2 pt-2 border-t border-white/5 flex items-center gap-1.5 flex-shrink-0">
+      <form onSubmit={handleAdd} className="mt-2 pt-2 border-t border-white/5 flex items-center gap-1.5 shrink-0">
         <input
           type="text"
           value={emoji}
@@ -152,7 +152,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
           placeholder="✨"
           aria-label={t.widgets.habits.emojiField}
           maxLength={4}
-          className="w-9 px-1 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center placeholder-slate-600 focus:outline-none focus:border-sky-400/50"
+          className="w-9 px-1 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center placeholder-slate-600 focus:outline-hidden focus:border-sky-400/50"
         />
         <input
           type="text"
@@ -160,7 +160,7 @@ export const HabitWidget: React.FC<HabitWidgetProps> = ({ widgetId, config }) =>
           onChange={(e) => setName(e.target.value)}
           placeholder={t.widgets.habits.placeholder}
           aria-label={t.widgets.habits.nameField}
-          className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+          className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
         />
         <button
           type="submit"

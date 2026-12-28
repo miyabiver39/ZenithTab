@@ -17,7 +17,7 @@ export const HabitConfig: React.FC<ConfigFormProps> = ({ config, setConfig }) =>
           checked={config.showWeek !== false}
           onChange={(e) => setConfig({ ...config, showWeek: e.target.checked })}
           aria-label={t.widgets.habits.showWeek}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </label>
     </div>

@@ -60,7 +60,7 @@ export const WallpaperTab: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Time-aware wallpaper */}
-      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+      <div className="p-3.5 rounded-xl bg-white/3 border border-white/10 space-y-3">
         <label className="flex items-start justify-between gap-3 cursor-pointer">
           <div>
             <div className="text-xs font-semibold text-white">{t.settings.dynamic.title}</div>
@@ -71,7 +71,7 @@ export const WallpaperTab: React.FC = () => {
             checked={dynamicEnabled}
             onChange={(e) => setDynamic({ enabled: e.target.checked })}
             aria-label={t.settings.dynamic.enable}
-            className="mt-0.5 w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+            className="mt-0.5 w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
           />
         </label>
 
@@ -120,7 +120,7 @@ export const WallpaperTab: React.FC = () => {
                             max="23"
                             value={cfg.startHour}
                             onChange={(e) => updateSlot(slot, { startHour: Math.min(23, Math.max(0, parseInt(e.target.value) || 0)) })}
-                            className="w-14 px-2 py-1 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center focus:outline-none focus:border-sky-400/50"
+                            className="w-14 px-2 py-1 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white text-center focus:outline-hidden focus:border-sky-400/50"
                           />
                         </label>
                       </div>
@@ -145,7 +145,7 @@ export const WallpaperTab: React.FC = () => {
                             value={cfg.category}
                             onChange={(e) => updateSlot(slot, { category: e.target.value as WallpaperCategory })}
                             aria-label={t.settings.dynamic.sourceUnsplash}
-                            className="ml-auto px-2 py-1 rounded-lg bg-slate-900/60 border border-white/10 text-[11px] text-white focus:outline-none"
+                            className="ml-auto px-2 py-1 rounded-lg bg-slate-900/60 border border-white/10 text-[11px] text-white focus:outline-hidden"
                           >
                             {wallpaperCategories.map((cat) => (
                               <option key={cat.id} value={cat.id} className="bg-slate-900">
@@ -274,7 +274,7 @@ export const WallpaperTab: React.FC = () => {
                 }}
                 className={`p-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
                   wallpaper.category === cat.id
-                    ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow'
+                    ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
                     : 'bg-slate-800/40 border-white/10 text-slate-300 hover:bg-slate-800'
                 }`}
               >

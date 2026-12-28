@@ -147,8 +147,8 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ widgetId, config
         <div className="flex items-center gap-1.5 text-[11px] text-slate-400 min-w-0">
           {feeds.map((feed) => (
             <span key={feed.id} className="flex items-center gap-1 truncate" title={feed.url}>
-              <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: feed.color }} />
-              <span className="truncate max-w-[6rem]">{feed.label}</span>
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: feed.color }} />
+              <span className="truncate max-w-24">{feed.label}</span>
             </span>
           ))}
         </div>
@@ -157,7 +157,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ widgetId, config
           onClick={() => void load(true)}
           disabled={isLoading || feeds.length === 0}
           title={t.common.refresh}
-          className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors disabled:opacity-50"
+          className="p-1 text-slate-400 hover:text-white rounded-sm hover:bg-white/10 transition-colors disabled:opacity-50"
         >
           <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} />
         </button>
@@ -213,16 +213,16 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ widgetId, config
                   {group.items.map((item, index) => (
                     <li
                       key={`${item.uid}-${item.start.getTime()}-${index}`}
-                      className={cn('flex items-start gap-2 px-2 py-1.5 rounded-lg bg-white/[0.03] border border-white/5', isPast(item) && 'opacity-50')}
+                      className={cn('flex items-start gap-2 px-2 py-1.5 rounded-lg bg-white/3 border border-white/5', isPast(item) && 'opacity-50')}
                     >
-                      <span className="w-1 self-stretch rounded-full flex-shrink-0 mt-0.5" style={{ backgroundColor: item.color }} />
+                      <span className="w-1 self-stretch rounded-full shrink-0 mt-0.5" style={{ backgroundColor: item.color }} />
                       <div className="flex-1 min-w-0">
                         <div className="text-xs text-slate-100 truncate">{item.summary || t.widgets.calendar.untitled}</div>
                         <div className="text-[10px] text-slate-400 flex items-center gap-2 min-w-0">
-                          <span className="tabular-nums flex-shrink-0">{timeLabel(item, group.date)}</span>
+                          <span className="tabular-nums shrink-0">{timeLabel(item, group.date)}</span>
                           {showLocation && item.location && (
                             <span className="flex items-center gap-0.5 truncate">
-                              <MapPin size={9} className="flex-shrink-0" />
+                              <MapPin size={9} className="shrink-0" />
                               <span className="truncate">{item.location}</span>
                             </span>
                           )}

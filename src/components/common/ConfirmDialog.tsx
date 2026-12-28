@@ -46,7 +46,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 animate-fade-in">
+    <div className="fixed inset-0 z-60 flex items-center justify-center p-4 animate-fade-in">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onCancel} />
       <div
         ref={dialogRef}
@@ -59,7 +59,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <div className="flex items-start gap-3">
           <div
             className={cn(
-              'flex-shrink-0 p-2 rounded-xl',
+              'shrink-0 p-2 rounded-xl',
               danger ? 'bg-rose-500/15 text-rose-300' : 'bg-sky-500/15 text-sky-300'
             )}
           >

@@ -59,7 +59,7 @@ export const LanguageTab: React.FC = () => {
 
       {/* The first-run wizard, on demand. It replaces the dashboard, so it
           snapshots first and says so. */}
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+      <div className="p-4 rounded-xl bg-white/3 border border-white/10 space-y-2">
         <h4 className="text-xs font-semibold text-white">{t.setup.again}</h4>
         <p className="text-xs text-slate-400">{t.setup.againDesc}</p>
         <Button

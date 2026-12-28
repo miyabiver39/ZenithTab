@@ -59,7 +59,7 @@ export const CalendarConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
         {feeds.length === 0 && <p className="text-[11px] text-slate-500 italic">{t.widgets.calendar.noFeedsConfig}</p>}
         {feeds.map((feed) => (
           <div key={feed.id} className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/40 border border-white/10">
-            <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: feed.color }} />
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: feed.color }} />
             <div className="flex-1 min-w-0">
               <div className="text-xs text-white truncate">{feed.label}</div>
               <div className="text-[10px] text-slate-500 truncate">{feed.url}</div>
@@ -76,7 +76,7 @@ export const CalendarConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
         ))}
       </div>
 
-      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+      <div className="p-3 rounded-xl bg-white/3 border border-white/10 space-y-2">
         <div className="text-xs font-semibold text-white">{t.widgets.calendar.addFeed}</div>
         <p className="text-[11px] text-slate-400 leading-relaxed">{t.widgets.calendar.addFeedHelp}</p>
         <input
@@ -85,7 +85,7 @@ export const CalendarConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
           onChange={(e) => setLabel(e.target.value)}
           placeholder={t.widgets.calendar.labelPlaceholder}
           aria-label={t.widgets.calendar.labelField}
-          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
         />
         <input
           type="url"
@@ -102,7 +102,7 @@ export const CalendarConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
           }}
           placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"
           aria-label={t.widgets.calendar.urlField}
-          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/50"
+          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-sky-400/50"
         />
         {error && <p className="text-[11px] text-rose-400">{error}</p>}
         {!error && unwrapped && normalisedPreview && (
@@ -163,7 +163,7 @@ export const CalendarConfig: React.FC<ConfigFormProps> = ({ config, setConfig })
           checked={config.showLocation !== false}
           onChange={(e) => setConfig({ ...config, showLocation: e.target.checked })}
           aria-label={t.widgets.calendar.showLocation}
-          className="w-4 h-4 rounded text-sky-500 bg-slate-800 border-white/20"
+          className="w-4 h-4 rounded-sm text-sky-500 bg-slate-800 border-white/20"
         />
       </label>
     </div>

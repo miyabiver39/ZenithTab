@@ -17,7 +17,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
 
     const radiusClasses = {
       none: 'rounded-none',
-      sm: 'rounded-sm',
+      sm: 'rounded-xs',
       md: 'rounded-md',
       lg: 'rounded-lg',
       xl: 'rounded-xl',
