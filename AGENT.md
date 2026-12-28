@@ -11,6 +11,7 @@ ZenithTab is a high-performance, customizable New Tab dashboard Chrome Extension
 ### Tech Stack
 - **Runtime**: Chrome Extension (Manifest V3 - `chrome_url_overrides.newtab`)
 - **Frontend**: React 19 + TypeScript (Strict)
+  - TypeScript 7 (`@typescript/native`) runs `typecheck` / `build`. The `typescript` package name resolves to the 6.0 API (`@typescript/typescript6`) because typescript-eslint cannot use 7 yet; fold them back into one dependency once it can.
 - **Bundler**: Vite + `@crxjs/vite-plugin`
 - **Styling**: Tailwind CSS + Lucide Icons (Glassmorphic Design System)
 - **Grid Engine**: `react-grid-layout` (Multi-breakpoint responsive: `lg`, `md`, `sm`, `xs`)
