@@ -38,7 +38,7 @@ function fetchWithTimeout(input: string, init: RequestInit = {}, timeoutMs = FET
 
 async function refreshAllConfiguredFeeds() {
   try {
-    const result = await chrome.storage.local.get([STORAGE_KEYS.WIDGETS, STORAGE_KEYS.PAGE_DATA, STORAGE_KEYS.RSS_CACHE]);
+    const result = await chrome.storage.local.get<Record<string, any>>([STORAGE_KEYS.WIDGETS, STORAGE_KEYS.PAGE_DATA, STORAGE_KEYS.RSS_CACHE]);
     const cacheStore: Record<string, RssFeedData> = result[STORAGE_KEYS.RSS_CACHE] || {};
 
     // Every page's widgets, not just the active page's mirror — otherwise a

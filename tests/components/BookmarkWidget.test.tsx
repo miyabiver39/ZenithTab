@@ -82,7 +82,7 @@ describe('BookmarkWidget', () => {
   it('空のフォルダではその旨を表示すること', async () => {
     const user = setupUser();
     chromeMock.bookmarks.getTree.mockResolvedValue([
-      { id: '0', title: 'root', children: [{ id: '1', title: 'Empty', children: [] }] },
+      { id: '0', syncing: false, title: 'root', children: [{ id: '1', syncing: false, title: 'Empty', children: [] }] },
     ]);
     render(<BookmarkWidget config={config} />);
     await waitFor(() => screen.getByText('Empty'));

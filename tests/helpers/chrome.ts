@@ -47,28 +47,32 @@ async function withStorageFailure<T>(run: () => T): Promise<T> {
 export const MOCK_BOOKMARK_TREE: chrome.bookmarks.BookmarkTreeNode[] = [
   {
     id: '0',
+    syncing: false,
     title: 'root',
     children: [
       {
         id: '1',
+        syncing: false,
         title: 'Bookmarks bar',
         children: [
-          { id: '10', title: 'GitHub', url: 'https://github.com' },
-          { id: '11', title: 'Google', url: 'https://google.com' },
+          { id: '10', syncing: false, title: 'GitHub', url: 'https://github.com' },
+          { id: '11', syncing: false, title: 'Google', url: 'https://google.com' },
           {
             id: '12',
+            syncing: false,
             title: 'Dev Tools',
             children: [
-              { id: '120', title: 'MDN Web Docs', url: 'https://developer.mozilla.org' },
-              { id: '121', title: 'Stack Overflow', url: 'https://stackoverflow.com' },
+              { id: '120', syncing: false, title: 'MDN Web Docs', url: 'https://developer.mozilla.org' },
+              { id: '121', syncing: false, title: 'Stack Overflow', url: 'https://stackoverflow.com' },
             ],
           },
         ],
       },
       {
         id: '2',
+        syncing: false,
         title: 'Other bookmarks',
-        children: [{ id: '20', title: 'Zenith Docs', url: 'https://zenith-tab.dev' }],
+        children: [{ id: '20', syncing: false, title: 'Zenith Docs', url: 'https://zenith-tab.dev' }],
       },
     ],
   },
@@ -110,13 +114,13 @@ const storageClearImpl = () =>
     for (const key in chromeStorageData) delete chromeStorageData[key];
   });
 
-const bookmarkSearchImpl = (query: string | chrome.bookmarks.BookmarkSearchQuery) => {
+const bookmarkSearchImpl = (query: string | chrome.bookmarks.SearchQuery) => {
   const text = (typeof query === 'string' ? query : query.query || '').toLowerCase();
   const hits: chrome.bookmarks.BookmarkTreeNode[] = [];
   const walk = (nodes: chrome.bookmarks.BookmarkTreeNode[]) => {
     for (const node of nodes) {
       if (node.url && (node.title.toLowerCase().includes(text) || node.url.toLowerCase().includes(text))) {
-        hits.push({ id: node.id, title: node.title, url: node.url });
+        hits.push({ id: node.id, syncing: node.syncing, title: node.title, url: node.url });
       }
       if (node.children) walk(node.children);
     }
