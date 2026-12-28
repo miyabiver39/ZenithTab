@@ -4,7 +4,7 @@
   "version": "1.11.5",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24"
   },
   "description": "A customizable new tab dashboard with drag-and-drop widgets, bookmarks, RSS feeds, weather and dynamic wallpapers.",
   "scripts": {
@@ -46,7 +46,7 @@
     "@testing-library/react": "^16.2.0",
     "@testing-library/user-event": "^14.6.7",
     "@types/chrome": "^0.3.10",
-    "@types/node": "^22.13.5",
+    "@types/node": "^24.19.5",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
