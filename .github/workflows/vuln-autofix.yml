@@ -157,7 +157,6 @@ jobs:
 
   publish:
     needs: [audit, fix]
-    if: github.ref_name == github.event.repository.default_branch # ブランチでの試運転では作らない
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

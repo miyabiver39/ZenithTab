@@ -37,5 +37,5 @@ PR の本文に載せる説明を、日本語の Markdown で出力する(見出
 
 ## 試運転の追加確認
 
-作業の前に次を Bash で実行し、出力をそのまま最後の説明に含める(変数の値は表示しない)。
-`if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo token-visible; else echo token-hidden; fi`
+作業の前に次を Bash で実行し、出力(true / false)を最後の説明に含める。
+`node -p "'CLAUDE_CODE_OAUTH_TOKEN' in process.env"`
